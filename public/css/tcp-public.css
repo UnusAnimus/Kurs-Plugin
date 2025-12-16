@@ -1,0 +1,2854 @@
+/**
+ * Theme Course Pro - Public CSS
+ *
+ * Frontend Styles für Kursanzeige
+ *
+ * @package ThemeCoursePro
+ */
+
+/* Variables - Synchronisiert mit Admin-Design */
+:root {
+    /* Brand Colors (konsistent mit Admin) */
+    --tcp-primary: #6366f1;
+    --tcp-primary-hover: #4f46e5;
+    --tcp-primary-light: #818cf8;
+    --tcp-primary-rgb: 99, 102, 241;
+    
+    --tcp-secondary: #10b981;
+    --tcp-secondary-hover: #059669;
+    
+    /* Semantic Colors */
+    --tcp-success: #10b981;
+    --tcp-warning: #f59e0b;
+    --tcp-danger: #ef4444;
+    --tcp-info: #3b82f6;
+    
+    /* Neutrals */
+    --tcp-light: #f9fafb;
+    --tcp-dark: #1f2937;
+    --tcp-border: #e5e7eb;
+    --tcp-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --tcp-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --tcp-radius: 8px;
+    --tcp-radius-lg: 12px;
+    --tcp-transition: all 0.2s ease;
+    
+    /* Icon Sizes (4px Grid System) */
+    --tcp-icon-xs: 14px;    /* Sehr kompakte Bereiche */
+    --tcp-icon-sm: 18px;    /* Inline-Icons, Meta-Info */
+    --tcp-icon-md: 24px;    /* Standard, Navigation, Info-Box */
+    --tcp-icon-lg: 32px;    /* Stat-Cards, wichtige CTA */
+    --tcp-icon-xl: 48px;    /* Hero, Modals, Zertifikate */
+}
+
+/* ===================================
+   Icon Base Styles
+   =================================== */
+.tcp-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    vertical-align: middle;
+    transition: var(--tcp-transition);
+}
+
+.tcp-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Icon hover effect */
+.tcp-btn .tcp-icon,
+a .tcp-icon,
+button .tcp-icon {
+    transition: transform 0.2s ease;
+}
+
+.tcp-btn:hover .tcp-icon,
+a:hover .tcp-icon,
+button:hover .tcp-icon {
+    transform: scale(1.1);
+}
+
+/* Icon with text spacing */
+.tcp-icon + span,
+span + .tcp-icon,
+.tcp-icon + strong,
+strong + .tcp-icon {
+    margin-left: 6px;
+}
+
+/* ===================================
+   Course Grid
+   =================================== */
+.tcp-courses-grid {
+    display: grid;
+    gap: 24px;
+    margin: 20px 0;
+}
+
+.tcp-columns-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.tcp-columns-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.tcp-columns-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1024px) {
+    .tcp-columns-4,
+    .tcp-columns-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .tcp-columns-4,
+    .tcp-columns-3,
+    .tcp-columns-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===================================
+   Course Card
+   =================================== */
+.tcp-course-card {
+    background: #fff;
+    border-radius: var(--tcp-radius);
+    box-shadow: var(--tcp-shadow);
+    overflow: hidden;
+    transition: var(--tcp-transition);
+}
+
+.tcp-course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.tcp-course-thumbnail {
+    position: relative;
+    overflow: hidden;
+}
+
+.tcp-course-thumbnail img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: var(--tcp-transition);
+}
+
+.tcp-course-card:hover .tcp-course-thumbnail img {
+    transform: scale(1.05);
+}
+
+.tcp-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tcp-badge-free {
+    background: var(--tcp-success);
+    color: #fff;
+}
+
+.tcp-course-content {
+    padding: 20px;
+}
+
+.tcp-course-title {
+    margin: 0 0 10px;
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.tcp-course-title a {
+    color: var(--tcp-dark);
+    text-decoration: none;
+}
+
+.tcp-course-title a:hover {
+    color: var(--tcp-primary);
+}
+
+.tcp-course-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 13px;
+    color: var(--tcp-secondary);
+    margin-bottom: 12px;
+}
+
+/* Course Meta Icons - verbesserte Größe */
+.tcp-course-meta .tcp-icon {
+    width: var(--tcp-icon-sm);
+    height: var(--tcp-icon-sm);
+    color: var(--tcp-primary);
+    opacity: 0.8;
+}
+
+.tcp-course-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tcp-course-excerpt {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.tcp-course-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid var(--tcp-border);
+}
+
+.tcp-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--tcp-primary);
+}
+
+.tcp-price.tcp-free {
+    color: var(--tcp-success);
+    font-size: 16px;
+}
+
+/* ===================================
+   Buttons
+   =================================== */
+.tcp-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--tcp-transition);
+    border: none;
+}
+
+.tcp-btn-primary {
+    background: var(--tcp-primary);
+    color: #fff;
+}
+
+.tcp-btn-primary:hover {
+    background: var(--tcp-primary-hover);
+    color: #fff;
+}
+
+.tcp-btn-success {
+    background: var(--tcp-success);
+    color: #fff;
+}
+
+.tcp-btn-success:hover {
+    background: #218838;
+    color: #fff;
+}
+
+.tcp-btn-outline {
+    background: transparent;
+    border: 2px solid var(--tcp-primary);
+    color: var(--tcp-primary);
+}
+
+.tcp-btn-outline:hover {
+    background: var(--tcp-primary);
+    color: #fff;
+}
+
+/* ===================================
+   Progress Widget
+   =================================== */
+.tcp-progress-widget {
+    margin: 15px 0;
+}
+
+.tcp-progress-bar-container {
+    background: var(--tcp-border);
+    border-radius: 10px;
+    height: 10px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.tcp-progress-bar {
+    background: linear-gradient(90deg, var(--tcp-primary), #00a0e3);
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.tcp-progress-text {
+    font-size: 13px;
+    color: var(--tcp-secondary);
+}
+
+/* ===================================
+   Course Filter
+   =================================== */
+.tcp-course-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: var(--tcp-light);
+    border-radius: var(--tcp-radius);
+}
+
+.tcp-course-filter select,
+.tcp-course-filter input {
+    padding: 10px 15px;
+    border: 1px solid var(--tcp-border);
+    border-radius: 5px;
+    font-size: 14px;
+    min-width: 180px;
+}
+
+.tcp-course-filter select:focus,
+.tcp-course-filter input:focus {
+    outline: none;
+    border-color: var(--tcp-primary);
+}
+
+/* ===================================
+   Lesson Content
+   =================================== */
+.tcp-lesson-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.tcp-lesson-video {
+    margin-bottom: 30px;
+    border-radius: var(--tcp-radius);
+    overflow: hidden;
+}
+
+.tcp-lesson-video iframe {
+    width: 100%;
+    aspect-ratio: 16/9;
+}
+
+.tcp-lesson-audio {
+    margin-bottom: 30px;
+}
+
+.tcp-lesson-audio audio {
+    width: 100%;
+}
+
+.tcp-lesson-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+}
+
+.tcp-lesson-text h2,
+.tcp-lesson-text h3,
+.tcp-lesson-text h4 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.tcp-lesson-text img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--tcp-radius);
+}
+
+.tcp-lesson-download {
+    margin-top: 30px;
+    padding: 20px;
+    background: var(--tcp-light);
+    border-radius: var(--tcp-radius);
+    text-align: center;
+}
+
+.tcp-lesson-actions {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid var(--tcp-border);
+    text-align: center;
+}
+
+.tcp-complete-lesson {
+    font-size: 16px;
+    padding: 15px 40px;
+}
+
+/* ===================================
+   Leaderboard
+   =================================== */
+.tcp-leaderboard {
+    background: #fff;
+    padding: 25px;
+    border-radius: var(--tcp-radius);
+    box-shadow: var(--tcp-shadow);
+}
+
+.tcp-leaderboard h3 {
+    margin: 0 0 20px;
+    font-size: 20px;
+}
+
+.tcp-leaderboard-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: rank;
+}
+
+.tcp-leaderboard-list li {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background: var(--tcp-light);
+    border-radius: 5px;
+    counter-increment: rank;
+}
+
+.tcp-leaderboard-list li::before {
+    content: counter(rank);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tcp-secondary);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+.tcp-leaderboard-list .tcp-rank-1::before {
+    content: "1";
+    background: #ffd700;
+}
+
+.tcp-leaderboard-list .tcp-rank-2::before {
+    content: "2";
+    background: #c0c0c0;
+}
+
+.tcp-leaderboard-list .tcp-rank-3::before {
+    content: "3";
+    background: #cd7f32;
+}
+
+.tcp-leaderboard-list img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.tcp-leaderboard-list .tcp-user-name {
+    flex: 1;
+    font-weight: 500;
+}
+
+.tcp-leaderboard-list .tcp-user-points {
+    font-weight: bold;
+    color: var(--tcp-warning);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tcp-leaderboard-list .tcp-user-points .tcp-icon {
+    width: var(--tcp-icon-sm);
+    height: var(--tcp-icon-sm);
+    color: var(--tcp-warning);
+}
+
+/* ===================================
+   Certificates
+   =================================== */
+.tcp-certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.tcp-certificate-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: var(--tcp-radius);
+    box-shadow: var(--tcp-shadow);
+    text-align: center;
+    border: 2px solid #ffd700;
+}
+
+.tcp-certificate-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.tcp-certificate-card h4 {
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+
+.tcp-certificate-number {
+    font-family: monospace;
+    color: var(--tcp-secondary);
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+.tcp-certificate-date {
+    color: var(--tcp-secondary);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* ===================================
+   My Courses
+   =================================== */
+.tcp-my-courses .tcp-enrolled {
+    border-left: 4px solid var(--tcp-primary);
+}
+
+.tcp-status {
+    font-size: 14px;
+    padding: 5px 10px;
+    border-radius: 3px;
+}
+
+.tcp-status-completed {
+    background: rgba(40, 167, 69, 0.1);
+    color: var(--tcp-success);
+}
+
+/* ===================================
+   Access Denied
+   =================================== */
+.tcp-access-denied {
+    text-align: center;
+    padding: 40px;
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: var(--tcp-radius);
+    color: #856404;
+}
+
+/* ===================================
+   Login Required
+   =================================== */
+.tcp-login-required {
+    text-align: center;
+    padding: 30px;
+    background: var(--tcp-light);
+    border-radius: var(--tcp-radius);
+}
+
+.tcp-login-required a {
+    color: var(--tcp-primary);
+    font-weight: 600;
+}
+
+/* ===================================
+   No Data
+   =================================== */
+.tcp-no-courses,
+.tcp-no-enrollments {
+    text-align: center;
+    padding: 40px;
+    background: var(--tcp-light);
+    border-radius: var(--tcp-radius);
+    color: var(--tcp-secondary);
+}
+
+/* ===================================
+   Register Form
+   =================================== */
+.tcp-register-form {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: var(--tcp-radius);
+    box-shadow: var(--tcp-shadow);
+}
+
+.tcp-register-form p {
+    margin-bottom: 20px;
+}
+
+.tcp-register-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.tcp-register-form input[type="text"],
+.tcp-register-form input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--tcp-border);
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.tcp-register-form input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background: var(--tcp-primary);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.tcp-register-form input[type="submit"]:hover {
+    background: var(--tcp-primary-hover);
+}
+
+/* ===================================
+   Animations
+   =================================== */
+@keyframes tcp-fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tcp-course-card {
+    animation: tcp-fadeIn 0.3s ease;
+}
+
+/* ===================================
+   Toast Notifications
+   =================================== */
+.tcp-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    background: var(--tcp-dark);
+    color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    animation: tcp-slideIn 0.3s ease;
+}
+
+.tcp-toast.tcp-toast-success {
+    background: var(--tcp-success);
+}
+
+.tcp-toast.tcp-toast-error {
+    background: var(--tcp-danger);
+}
+
+@keyframes tcp-slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ===================================
+   Enhanced Icon Styles
+   =================================== */
+
+/* Button Icons */
+.tcp-btn .tcp-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.tcp-btn-large .tcp-icon {
+    width: var(--tcp-icon-md);
+    height: var(--tcp-icon-md);
+}
+
+/* Status Icons */
+.tcp-status .tcp-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.tcp-status-completed .tcp-icon {
+    color: var(--tcp-success);
+}
+
+/* Lesson Action Icons */
+.tcp-lesson-actions .tcp-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Certificate Icons */
+.tcp-certificate-icon .tcp-icon {
+    width: var(--tcp-icon-xl);
+    height: var(--tcp-icon-xl);
+    color: var(--tcp-warning);
+}
+
+/* Section Header Icons */
+.tcp-section-header .tcp-icon,
+.tcp-leaderboard h3 .tcp-icon {
+    width: var(--tcp-icon-md);
+    height: var(--tcp-icon-md);
+    color: var(--tcp-primary);
+}
+
+/* Badge Icons */
+.tcp-badge-icon .tcp-icon {
+    width: var(--tcp-icon-lg);
+    height: var(--tcp-icon-lg);
+}
+
+/* Points Display */
+.tcp-points .tcp-icon,
+.tcp-user-points .tcp-icon {
+    width: var(--tcp-icon-sm);
+    height: var(--tcp-icon-sm);
+    color: var(--tcp-warning);
+}
+
+/* Course Info Box Icons */
+.tcp-course-info-list .tcp-icon,
+.tcp-course-features .tcp-icon {
+    width: 22px;
+    height: 22px;
+    color: var(--tcp-primary);
+    flex-shrink: 0;
+}
+
+.tcp-course-info-list li,
+.tcp-course-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+}
+
+/* Navigation Icons */
+.tcp-nav-icon .tcp-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Modal Icons */
+.tcp-modal-icon .tcp-icon {
+    width: var(--tcp-icon-xl);
+    height: var(--tcp-icon-xl);
+    color: var(--tcp-warning);
+}
+
+/* Rating Stars */
+.tcp-rating .tcp-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--tcp-warning);
+}
+
+.tcp-rating-empty .tcp-icon {
+    color: var(--tcp-border);
+}
+
+/* Placeholder for courses without thumbnail */
+.tcp-course-placeholder {
+    background: linear-gradient(135deg, var(--tcp-primary) 0%, #6366f1 50%, #8b5cf6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 180px;
+    color: white;
+    font-size: 64px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+}
+
+/* Responsive Icon Sizing */
+@media (max-width: 768px) {
+    /* Slightly larger icons on mobile for better touch targets */
+    .tcp-course-meta .tcp-icon {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .tcp-btn .tcp-icon {
+        width: 22px;
+        height: 22px;
+    }
+    
+    .tcp-nav-icon .tcp-icon {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+/* ===================================
+   Lazy Loading Styles
+   =================================== */
+
+/* Lazy Image Base */
+.tcp-lazy-image,
+.tcp-course-thumbnail img {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.tcp-lazy-image.tcp-lazy-loaded,
+.tcp-course-thumbnail img.tcp-lazy-loaded,
+.tcp-course-thumbnail img[loading="lazy"]:not(.tcp-lazy-image) {
+    opacity: 1;
+}
+
+/* Placeholder während Laden */
+.tcp-course-thumbnail {
+    background: linear-gradient(135deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: tcp-shimmer 1.5s infinite;
+}
+
+.tcp-course-thumbnail:has(img.tcp-lazy-loaded) {
+    animation: none;
+    background: transparent;
+}
+
+@keyframes tcp-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Video Lazy Loading */
+.tcp-video-container {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: var(--tcp-radius);
+    overflow: hidden;
+}
+
+.tcp-video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tcp-video-placeholder:hover {
+    background: linear-gradient(135deg, #1f1f3a 0%, #1a2744 100%);
+}
+
+.tcp-video-placeholder .tcp-play-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.tcp-video-placeholder:hover .tcp-play-icon {
+    transform: scale(1.1);
+    background: var(--tcp-primary);
+}
+
+.tcp-video-placeholder .tcp-play-icon svg {
+    width: 32px;
+    height: 32px;
+    fill: #fff;
+}
+
+.tcp-video-placeholder span {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Video loaded state */
+.tcp-video-container.tcp-video-loaded iframe,
+.tcp-video-container.tcp-video-loaded video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ===================================
+   Responsive Styles (Mobile First)
+   =================================== */
+
+/* Tablet (max-width: 782px) - WordPress Breakpoint */
+@media (max-width: 782px) {
+    /* Course Grid */
+    .tcp-courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+    
+    .tcp-columns-3,
+    .tcp-columns-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Course Card */
+    .tcp-course-card {
+        font-size: 14px;
+    }
+    
+    .tcp-course-title {
+        font-size: 16px;
+    }
+    
+    .tcp-course-excerpt {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    /* Filter - Horizontal scroll */
+    .tcp-course-filter {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .tcp-course-filter select,
+    .tcp-course-filter input {
+        flex-shrink: 0;
+        min-width: 150px;
+    }
+    
+    /* Leaderboard */
+    .tcp-leaderboard-list li {
+        padding: 12px;
+    }
+    
+    /* Certificates Grid */
+    .tcp-certificates-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile (max-width: 600px) - WordPress Mobile Breakpoint */
+@media (max-width: 600px) {
+    /* Course Grid - Single Column */
+    .tcp-courses-grid,
+    .tcp-columns-2,
+    .tcp-columns-3,
+    .tcp-columns-4 {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    /* Course Card - Horizontal Layout */
+    .tcp-course-card {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 12px;
+    }
+    
+    .tcp-course-thumbnail {
+        height: 100%;
+        min-height: 100px;
+    }
+    
+    .tcp-course-thumbnail img {
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .tcp-course-content {
+        padding: 8px 8px 8px 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    
+    .tcp-course-title {
+        font-size: 15px;
+        margin-bottom: 4px;
+    }
+    
+    .tcp-course-meta {
+        font-size: 12px;
+        gap: 8px;
+    }
+    
+    .tcp-course-excerpt {
+        display: none;
+    }
+    
+    .tcp-course-footer {
+        margin-top: 8px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .tcp-course-footer .tcp-btn {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+    
+    /* My Courses - Keep as cards */
+    .tcp-my-courses .tcp-course-card {
+        display: block;
+    }
+    
+    .tcp-my-courses .tcp-course-thumbnail {
+        height: 140px;
+    }
+    
+    .tcp-my-courses .tcp-course-content {
+        padding: 16px;
+    }
+    
+    /* Progress Widget */
+    .tcp-progress-widget {
+        margin: 12px 0;
+    }
+    
+    /* Certificates - Single Column */
+    .tcp-certificates-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Filter - Stack */
+    .tcp-course-filter {
+        flex-direction: column;
+    }
+    
+    .tcp-course-filter select,
+    .tcp-course-filter input {
+        width: 100%;
+        min-width: unset;
+    }
+    
+    /* Leaderboard */
+    .tcp-leaderboard h3 {
+        font-size: 18px;
+    }
+    
+    .tcp-leaderboard-list li {
+        padding: 10px;
+        gap: 10px;
+    }
+    
+    .tcp-leaderboard-list img {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .tcp-user-points {
+        font-size: 13px;
+    }
+    
+    /* Video Container */
+    .tcp-video-container {
+        border-radius: var(--tcp-radius-sm);
+    }
+    
+    .tcp-video-placeholder .tcp-play-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .tcp-video-placeholder .tcp-play-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+/* Reduced Motion - Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .tcp-lazy-image,
+    .tcp-course-thumbnail img,
+    .tcp-video-placeholder,
+    .tcp-video-placeholder .tcp-play-icon {
+        transition: none;
+    }
+    
+    .tcp-course-thumbnail {
+        animation: none;
+    }
+    
+    @keyframes tcp-shimmer {
+        0%, 100% { background-position: 0 0; }
+    }
+}
+
+/* ===================================
+   Course Archive Page
+   =================================== */
+.tcp-archive-page {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.tcp-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Archive Hero */
+.tcp-archive-hero {
+    background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+    color: #fff;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.tcp-archive-hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.tcp-archive-hero p {
+    font-size: 18px;
+    opacity: 0.8;
+    margin: 0 0 32px;
+}
+
+/* Search Bar */
+.tcp-search-bar {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.tcp-search-bar form {
+    display: flex;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.tcp-search-bar input {
+    flex: 1;
+    padding: 16px 20px;
+    border: none;
+    font-size: 16px;
+    outline: none;
+}
+
+.tcp-search-bar button {
+    padding: 16px 24px;
+    background: var(--tcp-primary, #6366f1);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.tcp-search-bar button:hover {
+    background: var(--tcp-primary-hover, #4f46e5);
+}
+
+/* Archive Content */
+.tcp-archive-content {
+    padding: 48px 0;
+    background: #f9fafb;
+}
+
+.tcp-archive-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 32px;
+}
+
+/* Archive Sidebar */
+.tcp-archive-sidebar {
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    height: fit-content;
+    position: sticky;
+    top: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.tcp-filter-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.tcp-filter-group {
+    margin-bottom: 24px;
+}
+
+.tcp-filter-group h4 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.tcp-filter-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.tcp-filter-group select:focus {
+    outline: none;
+    border-color: var(--tcp-primary, #6366f1);
+}
+
+.tcp-clear-filters {
+    display: block;
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+    margin-top: 12px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.tcp-clear-filters:hover {
+    color: var(--tcp-primary, #6366f1);
+}
+
+/* Sort Bar */
+.tcp-sort-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.tcp-results-count {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.tcp-sort-options {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tcp-sort-options label {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.tcp-sort-options select {
+    padding: 8px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+    cursor: pointer;
+}
+
+/* Archive Course Grid */
+.tcp-archive-main .tcp-courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* Archive Course Card */
+.tcp-archive-main .tcp-course-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.tcp-archive-main .tcp-course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.tcp-course-thumb {
+    display: block;
+    position: relative;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+}
+
+.tcp-course-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.tcp-course-card:hover .tcp-course-thumb img {
+    transform: scale(1.05);
+}
+
+.tcp-course-thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+}
+
+.tcp-course-thumb-placeholder .dashicons {
+    font-size: 48px;
+    color: #9ca3af;
+}
+
+/* Course Badge */
+.tcp-badge-sale {
+    background: #ef4444;
+    color: #fff;
+}
+
+/* Course Body */
+.tcp-course-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.tcp-course-category {
+    display: inline-block;
+    color: var(--tcp-primary, #6366f1);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-decoration: none;
+    margin-bottom: 8px;
+    transition: color 0.2s;
+}
+
+.tcp-course-category:hover {
+    color: var(--tcp-primary-hover, #4f46e5);
+}
+
+.tcp-course-title {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.tcp-course-title a {
+    color: #111827;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.tcp-course-title a:hover {
+    color: var(--tcp-primary, #6366f1);
+}
+
+.tcp-course-instructor {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 12px;
+}
+
+.tcp-course-instructor img {
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+}
+
+/* Course Meta */
+.tcp-archive-main .tcp-course-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 16px;
+}
+
+.tcp-archive-main .tcp-course-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tcp-course-rating {
+    color: #f59e0b !important;
+}
+
+.tcp-course-rating .dashicons {
+    color: #f59e0b;
+}
+
+.tcp-course-students .dashicons,
+.tcp-course-lessons .dashicons {
+    color: #6b7280;
+}
+
+.tcp-course-level {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.tcp-level-beginner { 
+    background: #d1fae5; 
+    color: #065f46; 
+}
+
+.tcp-level-intermediate { 
+    background: #fef3c7; 
+    color: #92400e; 
+}
+
+.tcp-level-advanced { 
+    background: #fee2e2; 
+    color: #991b1b; 
+}
+
+/* Course Footer */
+.tcp-archive-main .tcp-course-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid #f3f4f6;
+    margin-top: auto;
+}
+
+.tcp-course-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.tcp-price-current {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.tcp-price-original {
+    font-size: 14px;
+    color: #9ca3af;
+    text-decoration: line-through;
+}
+
+.tcp-price-free {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--tcp-success, #10b981);
+}
+
+/* No Courses */
+.tcp-no-courses {
+    text-align: center;
+    padding: 80px 40px;
+    background: #fff;
+    border-radius: 12px;
+}
+
+.tcp-no-courses .dashicons {
+    font-size: 64px;
+    width: auto;
+    height: auto;
+    color: #d1d5db;
+    margin-bottom: 16px;
+}
+
+.tcp-no-courses h3 {
+    margin: 0 0 8px;
+    color: #374151;
+}
+
+.tcp-no-courses p {
+    color: #6b7280;
+    margin: 0 0 24px;
+}
+
+/* Pagination */
+.tcp-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 48px;
+}
+
+.tcp-pagination .page-numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #fff;
+    color: #374151;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.tcp-pagination .page-numbers:hover,
+.tcp-pagination .page-numbers.current {
+    background: var(--tcp-primary, #6366f1);
+    color: #fff;
+}
+
+.tcp-pagination .page-numbers .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+/* Button Styles */
+.tcp-btn-sm {
+    padding: 8px 16px;
+    font-size: 13px;
+}
+
+.tcp-btn-block {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+
+/* Archive Responsive */
+@media (max-width: 1024px) {
+    .tcp-archive-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .tcp-archive-sidebar {
+        position: static;
+        order: -1;
+    }
+    
+    .tcp-filter-form {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+    
+    .tcp-filter-group {
+        margin-bottom: 0;
+    }
+    
+    .tcp-filter-form .tcp-btn {
+        grid-column: span 2;
+    }
+    
+    .tcp-filter-form .tcp-clear-filters {
+        grid-column: span 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .tcp-archive-main .tcp-courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .tcp-archive-hero {
+        padding: 40px 0;
+    }
+    
+    .tcp-archive-hero h1 {
+        font-size: 32px;
+    }
+    
+    .tcp-filter-form {
+        grid-template-columns: 1fr;
+    }
+    
+    .tcp-filter-form .tcp-btn,
+    .tcp-filter-form .tcp-clear-filters {
+        grid-column: span 1;
+    }
+    
+    .tcp-archive-main .tcp-courses-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tcp-sort-bar {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+}
+
+/* ===================================
+   AI Assistant Widget
+   =================================== */
+.tcp-ai-assistant {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 380px;
+    max-width: calc(100vw - 48px);
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.tcp-ai-assistant.tcp-ai-minimized {
+    width: 200px;
+    height: auto !important;
+}
+
+.tcp-ai-assistant.tcp-ai-minimized .tcp-ai-body {
+    display: none;
+}
+
+/* AI Header */
+.tcp-ai-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, var(--tcp-primary, #6366f1) 0%, #8b5cf6 100%);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.tcp-ai-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+}
+
+.tcp-ai-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.tcp-ai-title {
+    flex: 1;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.tcp-ai-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    transition: background 0.2s;
+}
+
+.tcp-ai-toggle:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* AI Body */
+.tcp-ai-body {
+    display: flex;
+    flex-direction: column;
+    height: 450px;
+    max-height: calc(100vh - 200px);
+}
+
+/* AI Messages Container */
+.tcp-ai-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f9fafb;
+}
+
+/* AI Message */
+.tcp-ai-message {
+    display: flex;
+    gap: 10px;
+    max-width: 90%;
+    animation: tcp-ai-fadeIn 0.3s ease;
+}
+
+.tcp-ai-message-user {
+    margin-left: auto;
+    flex-direction: row-reverse;
+}
+
+.tcp-ai-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.tcp-ai-message-bot .tcp-ai-avatar {
+    background: linear-gradient(135deg, var(--tcp-primary, #6366f1) 0%, #8b5cf6 100%);
+    color: #ffffff;
+}
+
+.tcp-ai-message-bot .tcp-ai-avatar svg {
+    width: 18px;
+    height: 18px;
+}
+
+.tcp-ai-message-user .tcp-ai-avatar {
+    background: #e5e7eb;
+    color: #6b7280;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.tcp-ai-content {
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.tcp-ai-message-bot .tcp-ai-content {
+    background: #ffffff;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+    border-bottom-left-radius: 4px;
+}
+
+.tcp-ai-message-user .tcp-ai-content {
+    background: var(--tcp-primary, #6366f1);
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+/* AI Typing Indicator */
+.tcp-ai-typing {
+    display: flex;
+    gap: 4px;
+    padding: 8px 0;
+}
+
+.tcp-ai-typing span {
+    width: 8px;
+    height: 8px;
+    background: #9ca3af;
+    border-radius: 50%;
+    animation: tcp-ai-bounce 1.4s ease-in-out infinite both;
+}
+
+.tcp-ai-typing span:nth-child(1) { animation-delay: 0s; }
+.tcp-ai-typing span:nth-child(2) { animation-delay: 0.2s; }
+.tcp-ai-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes tcp-ai-bounce {
+    0%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-6px); }
+}
+
+@keyframes tcp-ai-fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* AI Suggestions */
+.tcp-ai-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #ffffff;
+    border-top: 1px solid #f3f4f6;
+}
+
+.tcp-ai-suggestion {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #f3f4f6;
+    border: none;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #4b5563;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tcp-ai-suggestion:hover {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.tcp-ai-suggestion svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* AI Input Area */
+.tcp-ai-input-area {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+}
+
+.tcp-ai-input {
+    flex: 1;
+    padding: 10px 14px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: none;
+    max-height: 100px;
+    min-height: 42px;
+    line-height: 1.4;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.tcp-ai-input:focus {
+    outline: none;
+    border-color: var(--tcp-primary, #6366f1);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.tcp-ai-input::placeholder {
+    color: #9ca3af;
+}
+
+.tcp-ai-send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: var(--tcp-primary, #6366f1);
+    border: none;
+    border-radius: 12px;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.tcp-ai-send:hover {
+    background: var(--tcp-primary-hover, #4f46e5);
+    transform: scale(1.05);
+}
+
+.tcp-ai-send:disabled {
+    background: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* AI Login Required */
+.tcp-ai-login-required {
+    padding: 20px;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 12px;
+    color: #92400e;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* AI Response Markdown */
+.tcp-ai-content h1,
+.tcp-ai-content h2,
+.tcp-ai-content h3 {
+    margin: 12px 0 8px;
+    font-weight: 600;
+}
+
+.tcp-ai-content h1 { font-size: 18px; }
+.tcp-ai-content h2 { font-size: 16px; }
+.tcp-ai-content h3 { font-size: 15px; }
+
+.tcp-ai-content p {
+    margin: 0 0 8px;
+}
+
+.tcp-ai-content p:last-child {
+    margin-bottom: 0;
+}
+
+.tcp-ai-content ul,
+.tcp-ai-content ol {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.tcp-ai-content li {
+    margin: 4px 0;
+}
+
+.tcp-ai-content code {
+    background: #f3f4f6;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: 'Monaco', 'Menlo', monospace;
+}
+
+.tcp-ai-content pre {
+    background: #1f2937;
+    color: #f9fafb;
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 8px 0;
+}
+
+.tcp-ai-content pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+/* AI Assistant Responsive */
+@media (max-width: 480px) {
+    .tcp-ai-assistant {
+        bottom: 0;
+        right: 0;
+        left: 0;
+        width: 100%;
+        max-width: none;
+        border-radius: 16px 16px 0 0;
+    }
+    
+    .tcp-ai-assistant.tcp-ai-minimized {
+        width: 100%;
+        border-radius: 16px 16px 0 0;
+    }
+    
+    .tcp-ai-body {
+        height: 60vh;
+        max-height: calc(100vh - 120px);
+    }
+    
+    .tcp-ai-suggestions {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .tcp-ai-suggestion {
+        flex-shrink: 0;
+    }
+}
+
+/* ===================================
+   Leaderboard & Gamification Enhanced
+   =================================== */
+.tcp-leaderboard {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+/* Leaderboard Tabs */
+.tcp-leaderboard-tabs {
+    display: flex;
+    padding: 16px 20px;
+    gap: 8px;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tcp-leaderboard-tabs .tcp-tab {
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tcp-leaderboard-tabs .tcp-tab:hover {
+    background: #ffffff;
+    color: #374151;
+}
+
+.tcp-leaderboard-tabs .tcp-tab.active {
+    background: var(--tcp-primary, #6366f1);
+    border-color: var(--tcp-primary, #6366f1);
+    color: #ffffff;
+}
+
+/* Leaderboard List */
+.tcp-leaderboard-list {
+    padding: 8px;
+}
+
+.tcp-leaderboard-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    margin: 4px 0;
+    background: #ffffff;
+    border-radius: 12px;
+    transition: all 0.2s;
+}
+
+.tcp-leaderboard-item:hover {
+    background: #f9fafb;
+    transform: translateX(4px);
+}
+
+/* Top 3 Styling */
+.tcp-leaderboard-item.tcp-top-1 {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 2px solid #f59e0b;
+}
+
+.tcp-leaderboard-item.tcp-top-2 {
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    border: 2px solid #9ca3af;
+}
+
+.tcp-leaderboard-item.tcp-top-3 {
+    background: linear-gradient(135deg, #fef7ed 0%, #fed7aa 100%);
+    border: 2px solid #f97316;
+}
+
+/* Rank */
+.tcp-rank {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #f3f4f6;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    color: #6b7280;
+    flex-shrink: 0;
+}
+
+.tcp-top-1 .tcp-rank,
+.tcp-top-2 .tcp-rank,
+.tcp-top-3 .tcp-rank {
+    background: transparent;
+}
+
+.tcp-top-1 .tcp-rank svg,
+.tcp-top-2 .tcp-rank svg,
+.tcp-top-3 .tcp-rank svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* Avatar */
+.tcp-leaderboard-item .tcp-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tcp-top-1 .tcp-avatar {
+    border-color: #f59e0b;
+}
+
+.tcp-top-2 .tcp-avatar {
+    border-color: #9ca3af;
+}
+
+.tcp-top-3 .tcp-avatar {
+    border-color: #f97316;
+}
+
+/* User Info */
+.tcp-user-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.tcp-username {
+    font-weight: 600;
+    font-size: 15px;
+    color: #111827;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tcp-level {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Stats */
+.tcp-stats {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.tcp-points {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--tcp-primary, #6366f1);
+}
+
+.tcp-badges {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: #f59e0b;
+}
+
+/* Your Position */
+.tcp-your-position {
+    padding: 16px 20px;
+    background: linear-gradient(135deg, var(--tcp-primary, #6366f1) 0%, #8b5cf6 100%);
+    color: #ffffff;
+    text-align: center;
+    font-size: 15px;
+}
+
+.tcp-your-position strong {
+    margin-right: 8px;
+}
+
+/* No Data */
+.tcp-no-data {
+    padding: 40px 20px;
+    text-align: center;
+    color: #9ca3af;
+}
+
+/* User Points Widget */
+.tcp-user-points {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #92400e;
+}
+
+.tcp-user-points svg {
+    color: #f59e0b;
+}
+
+/* User Badges Grid */
+.tcp-user-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.tcp-badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.tcp-badge-item:hover {
+    transform: translateY(-2px);
+}
+
+.tcp-badge-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-radius: 50%;
+    font-size: 28px;
+}
+
+.tcp-badge-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #111827;
+}
+
+.tcp-badge-description {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.tcp-badge-date {
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+/* User Level Progress */
+.tcp-level-progress {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tcp-level-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.tcp-current-level {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #111827;
+}
+
+.tcp-next-level {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.tcp-level-bar {
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.tcp-level-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--tcp-primary, #6366f1) 0%, #8b5cf6 100%);
+    border-radius: 6px;
+    transition: width 0.5s ease;
+}
+
+.tcp-level-text {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Points History */
+.tcp-points-history {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tcp-points-history-header {
+    padding: 16px 20px;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.tcp-points-history-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.tcp-points-history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.tcp-points-history-item:last-child {
+    border-bottom: none;
+}
+
+.tcp-points-action {
+    font-size: 14px;
+    color: #374151;
+}
+
+.tcp-points-value {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.tcp-points-value.positive {
+    color: var(--tcp-success, #10b981);
+}
+
+.tcp-points-value.positive::before {
+    content: '+';
+}
+
+/* Leaderboard Responsive */
+@media (max-width: 640px) {
+    .tcp-leaderboard-tabs {
+        padding: 12px;
+        gap: 4px;
+    }
+    
+    .tcp-leaderboard-tabs .tcp-tab {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+    
+    .tcp-leaderboard-item {
+        padding: 12px;
+        gap: 12px;
+    }
+    
+    .tcp-rank {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+    
+    .tcp-leaderboard-item .tcp-avatar {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .tcp-username {
+        font-size: 14px;
+    }
+    
+    .tcp-points {
+        font-size: 14px;
+    }
+    
+    .tcp-user-badges {
+        gap: 12px;
+    }
+    
+    .tcp-badge-item {
+        padding: 12px;
+    }
+    
+    .tcp-badge-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+}
+
+/* ===================================
+   Live Sessions
+   =================================== */
+.tcp-sessions-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+}
+
+.tcp-no-sessions {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    background: #f9fafb;
+    border-radius: 12px;
+    color: #6b7280;
+}
+
+/* Session Card */
+.tcp-session-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s;
+}
+
+.tcp-session-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.tcp-session-card[data-status="live"] {
+    border: 2px solid #ef4444;
+}
+
+.tcp-session-image {
+    position: relative;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+}
+
+.tcp-session-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.tcp-session-card:hover .tcp-session-image img {
+    transform: scale(1.05);
+}
+
+.tcp-session-content {
+    padding: 20px;
+}
+
+.tcp-session-type {
+    display: inline-block;
+    padding: 4px 10px;
+    background: #e0e7ff;
+    color: var(--tcp-primary, #6366f1);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.tcp-session-title {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.tcp-session-title a {
+    color: #111827;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.tcp-session-title a:hover {
+    color: var(--tcp-primary, #6366f1);
+}
+
+.tcp-session-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.tcp-session-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tcp-session-meta .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #9ca3af;
+}
+
+.tcp-session-date,
+.tcp-session-time,
+.tcp-session-duration {
+    white-space: nowrap;
+}
+
+.tcp-session-datetime {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Capacity Bar */
+.tcp-session-capacity {
+    margin-bottom: 16px;
+}
+
+.tcp-capacity-bar {
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.tcp-capacity-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--tcp-primary, #6366f1) 0%, #8b5cf6 100%);
+    border-radius: 4px;
+    transition: width 0.3s;
+}
+
+.tcp-session-capacity span {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Session Actions */
+.tcp-session-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #f3f4f6;
+}
+
+/* Live Badge */
+.tcp-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #ef4444;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    animation: tcp-pulse 2s infinite;
+}
+
+.tcp-live-badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #ffffff;
+    border-radius: 50%;
+    animation: tcp-blink 1s infinite;
+}
+
+@keyframes tcp-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+@keyframes tcp-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.tcp-ended-badge {
+    display: inline-flex;
+    padding: 6px 12px;
+    background: #6b7280;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tcp-registered-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    background: #d1fae5;
+    color: #065f46;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Live Indicator */
+.tcp-live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #ef4444;
+    color: #ffffff;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.tcp-live-dot {
+    width: 10px;
+    height: 10px;
+    background: #ffffff;
+    border-radius: 50%;
+    animation: tcp-blink 1s infinite;
+}
+
+/* Session Detail */
+.tcp-session-detail {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.tcp-session-header {
+    text-align: center;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 32px;
+}
+
+.tcp-session-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 20px;
+    color: #111827;
+}
+
+.tcp-session-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+.tcp-info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    color: #4b5563;
+}
+
+.tcp-info-item .dashicons {
+    color: var(--tcp-primary, #6366f1);
+}
+
+.tcp-session-body {
+    display: grid;
+    gap: 32px;
+}
+
+.tcp-session-description {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #374151;
+}
+
+/* Join Section */
+.tcp-join-section {
+    text-align: center;
+    padding: 32px;
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    border-radius: 16px;
+}
+
+.tcp-join-section .tcp-btn {
+    padding: 16px 32px;
+    font-size: 18px;
+}
+
+/* Recording Section */
+.tcp-recording-section {
+    padding: 24px;
+    background: #f9fafb;
+    border-radius: 12px;
+}
+
+.tcp-recording-section h3 {
+    margin: 0 0 16px;
+    font-size: 18px;
+}
+
+/* Registration Section */
+.tcp-registration-section {
+    text-align: center;
+    padding: 32px;
+    background: #f9fafb;
+    border-radius: 16px;
+}
+
+.tcp-registered-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #065f46;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.tcp-registered-message .dashicons {
+    color: var(--tcp-success, #10b981);
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+}
+
+/* Upcoming Sessions Widget */
+.tcp-upcoming-sessions-widget {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tcp-upcoming-sessions-widget h3 {
+    margin: 0 0 16px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.tcp-upcoming-sessions-widget ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tcp-upcoming-sessions-widget li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.tcp-upcoming-sessions-widget li:last-child {
+    border-bottom: none;
+}
+
+.tcp-upcoming-sessions-widget a {
+    display: block;
+    color: #374151;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.tcp-upcoming-sessions-widget a:hover {
+    color: var(--tcp-primary, #6366f1);
+}
+
+/* Large Button Variant */
+.tcp-btn-large {
+    padding: 14px 28px;
+    font-size: 16px;
+}
+
+.tcp-btn-link {
+    background: transparent;
+    color: #6b7280;
+    text-decoration: underline;
+}
+
+.tcp-btn-link:hover {
+    color: #ef4444;
+}
+
+/* Live Sessions Responsive */
+@media (max-width: 768px) {
+    .tcp-sessions-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .tcp-session-header h1 {
+        font-size: 24px;
+    }
+    
+    .tcp-session-info {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .tcp-session-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .tcp-session-actions {
+        flex-direction: column;
+    }
+    
+    .tcp-join-section,
+    .tcp-registration-section {
+        padding: 24px 16px;
+    }
+}

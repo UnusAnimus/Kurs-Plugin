@@ -1,0 +1,1166 @@
+/**
+ * Single Course Template Styles
+ * 
+ * @package Theme_Course_Pro
+ * @since 1.0.0
+ */
+
+/* Base */
+.tcp-single-course {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.tcp-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Notices */
+.tcp-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.tcp-notice-success {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    color: #fff;
+}
+
+.tcp-notice-error {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    color: #fff;
+}
+
+.tcp-notice .dashicons {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+/* Hero Section */
+.tcp-course-hero {
+    background: linear-gradient(135deg, var(--tcp-gray-900, #111827) 0%, var(--tcp-gray-800, #1f2937) 100%);
+    color: #fff;
+    padding: 60px 0;
+}
+
+.tcp-hero-content {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 48px;
+    align-items: start;
+}
+
+.tcp-course-meta-top {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.tcp-category-badge {
+    background: rgba(99, 102, 241, 0.2);
+    color: #818cf8;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.tcp-rating-badge {
+    color: #fbbf24;
+    font-size: 14px;
+}
+
+.tcp-course-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0 0 16px;
+    line-height: 1.2;
+}
+
+.tcp-course-excerpt {
+    font-size: 18px;
+    color: #e5e7eb;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.tcp-course-excerpt p {
+    margin: 0;
+    color: #e5e7eb;
+}
+
+.tcp-course-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.tcp-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #d1d5db;
+}
+
+.tcp-meta-item .tcp-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    opacity: 0.9;
+}
+
+.tcp-meta-item img {
+    border-radius: 50%;
+}
+
+/* Hero Card */
+.tcp-hero-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.tcp-course-preview {
+    aspect-ratio: 16/9;
+    background: #000;
+}
+
+.tcp-course-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tcp-preview-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: #fff;
+    gap: 16px;
+}
+
+.tcp-preview-placeholder .tcp-icon {
+    width: 64px;
+    height: 64px;
+    opacity: 0.9;
+}
+
+.tcp-preview-placeholder .dashicons {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    opacity: 0.8;
+}
+
+.tcp-placeholder-text {
+    font-size: 16px;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.tcp-course-card-body {
+    padding: 24px;
+}
+
+/* Price Box */
+.tcp-price-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.tcp-sale-price, 
+.tcp-price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.tcp-original-price {
+    font-size: 18px;
+    color: #9ca3af;
+    text-decoration: line-through;
+}
+
+.tcp-discount-badge {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tcp-free-badge {
+    font-size: 28px;
+    font-weight: 700;
+    color: #10b981;
+}
+
+/* Buttons */
+.tcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.tcp-btn-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: #fff;
+}
+
+.tcp-btn-primary:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #fff;
+}
+
+.tcp-btn-block {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 16px 24px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Global Button Reset - Override Theme Styles */
+.tcp-single-course .tcp-btn,
+.tcp-single-course a.tcp-btn,
+.tcp-single-course button.tcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.tcp-single-course .tcp-btn-block,
+.tcp-single-course a.tcp-btn-block,
+.tcp-single-course button.tcp-btn-block {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-direction: row !important;
+}
+
+/* Enroll Form Button */
+.tcp-single-course .tcp-enroll-form {
+    width: 100%;
+}
+
+.tcp-single-course .tcp-enroll-form button.tcp-btn-block {
+    width: 100% !important;
+}
+
+.tcp-btn-outline {
+    background: transparent;
+    border: 2px solid currentColor;
+}
+
+.tcp-btn-sm {
+    padding: 8px 16px;
+    font-size: 13px;
+}
+
+/* Course Includes */
+.tcp-course-includes h4 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.tcp-course-includes ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tcp-course-includes li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    font-size: 14px;
+    color: #374151;
+}
+
+.tcp-course-includes li .tcp-icon {
+    width: 22px;
+    height: 22px;
+    color: #6366f1;
+    flex-shrink: 0;
+}
+
+/* Course Body */
+.tcp-course-body {
+    padding: 60px 0;
+    background: #f9fafb;
+}
+
+.tcp-course-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 40px;
+}
+
+/* Content Sections */
+.tcp-content-section {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.tcp-content-section h2 {
+    margin: 0 0 24px;
+    font-size: 22px;
+    color: #111827;
+}
+
+/* Outcomes Grid */
+.tcp-outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.tcp-outcome-item {
+    display: flex;
+    gap: 12px;
+    font-size: 14px;
+    color: #374151;
+}
+
+.tcp-outcome-item .dashicons {
+    color: #10b981;
+}
+
+/* Curriculum Accordion */
+.tcp-curriculum-summary {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 16px;
+}
+
+.tcp-accordion-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+
+.tcp-accordion-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    background: #f9fafb;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+}
+
+.tcp-accordion-icon .dashicons {
+    transition: transform 0.2s;
+}
+
+.tcp-accordion-item.open .tcp-accordion-icon .dashicons {
+    transform: rotate(180deg);
+}
+
+.tcp-section-title {
+    flex: 1;
+    font-weight: 600;
+    color: #111827;
+}
+
+.tcp-section-meta {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.tcp-accordion-content {
+    display: none;
+    padding: 0 16px 16px;
+}
+
+.tcp-accordion-item.open .tcp-accordion-content {
+    display: block;
+}
+
+/* Lesson Row */
+.tcp-lesson-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.tcp-lesson-row:last-child {
+    border-bottom: none;
+}
+
+.tcp-lesson-icon {
+    color: #6b7280;
+}
+
+.tcp-lesson-title {
+    flex: 1;
+    font-size: 14px;
+    color: #374151;
+}
+
+.tcp-preview-link {
+    color: #6366f1;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.tcp-lesson-duration {
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+/* Instructor Card */
+.tcp-instructor-card {
+    display: flex;
+    gap: 24px;
+}
+
+.tcp-instructor-avatar img {
+    border-radius: 50%;
+}
+
+.tcp-instructor-info h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+.tcp-instructor-title {
+    color: #6b7280;
+    margin: 0 0 12px;
+}
+
+.tcp-instructor-bio {
+    font-size: 14px;
+    color: #374151;
+    margin-bottom: 16px;
+}
+
+.tcp-instructor-stats {
+    display: flex;
+    gap: 24px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* Reviews */
+.tcp-reviews-summary {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.tcp-rating-big {
+    display: inline-block;
+}
+
+.tcp-rating-value {
+    font-size: 48px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.tcp-rating-stars {
+    color: #fbbf24;
+}
+
+.tcp-review-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tcp-review-header {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.tcp-review-header img {
+    border-radius: 50%;
+}
+
+.tcp-reviewer-name {
+    font-weight: 600;
+    color: #111827;
+    display: block;
+}
+
+.tcp-review-rating {
+    color: #fbbf24;
+    font-size: 14px;
+}
+
+.tcp-review-date {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.tcp-no-reviews {
+    text-align: center;
+    color: #6b7280;
+    font-style: italic;
+    padding: 20px;
+    background: #f9fafb;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+/* Review Form */
+.tcp-write-review {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 2px solid #f3f4f6;
+}
+
+.tcp-write-review h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 20px;
+}
+
+.tcp-review-form {
+    background: #f9fafb;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.tcp-review-form .tcp-form-group {
+    margin-bottom: 20px;
+}
+
+.tcp-review-form .tcp-form-group:last-of-type {
+    margin-bottom: 24px;
+}
+
+.tcp-review-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.tcp-review-form label .required {
+    color: #ef4444;
+}
+
+/* Star Rating Input - Modern Interactive Design */
+.tcp-star-rating-input {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 8px 0;
+}
+
+.tcp-star-rating-input input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.tcp-star-rating-input label {
+    display: inline-block;
+    font-size: 32px;
+    color: #d1d5db;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    margin: 0;
+    padding: 4px;
+    line-height: 1;
+}
+
+.tcp-star-rating-input label:hover,
+.tcp-star-rating-input label:hover ~ label {
+    color: #fbbf24;
+    transform: scale(1.1);
+}
+
+.tcp-star-rating-input input[type="radio"]:checked ~ label {
+    color: #fbbf24;
+}
+
+.tcp-star-rating-input input[type="radio"]:focus + label {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Form Inputs */
+.tcp-review-form input[type="text"],
+.tcp-review-form textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.tcp-review-form input[type="text"]:focus,
+.tcp-review-form textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.tcp-review-form input[type="text"]::placeholder,
+.tcp-review-form textarea::placeholder {
+    color: #9ca3af;
+}
+
+.tcp-review-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.tcp-review-form button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tcp-review-form button[type="submit"]:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.tcp-review-form button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* Review Form Responsive */
+@media (max-width: 768px) {
+    .tcp-review-form {
+        padding: 20px 16px;
+    }
+    
+    .tcp-star-rating-input label {
+        font-size: 28px;
+        padding: 2px;
+    }
+    
+    .tcp-review-form button[type="submit"] {
+        width: 100%;
+    }
+}
+
+/* Sidebar */
+.tcp-course-sidebar {
+    display: none;
+}
+
+.tcp-quick-info {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.tcp-info-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.tcp-info-item:last-child {
+    border-bottom: none;
+}
+
+.tcp-info-icon {
+    color: #6366f1;
+}
+
+.tcp-info-label {
+    display: block;
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.tcp-info-value {
+    font-weight: 600;
+    color: #111827;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .tcp-hero-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .tcp-hero-card {
+        max-width: 500px;
+    }
+    
+    .tcp-course-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .tcp-course-sidebar {
+        display: block;
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .tcp-course-title {
+        font-size: 28px;
+    }
+    
+    .tcp-outcomes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tcp-instructor-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .tcp-course-hero {
+        padding: 40px 0;
+    }
+    
+    .tcp-content-section {
+        padding: 24px;
+    }
+}
+
+/* ==========================================
+   Community Section Styles
+   ========================================== */
+
+.tcp-community-section {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 32px;
+}
+
+.tcp-community-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.tcp-community-section .section-header h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tcp-community-section .section-header h3::before {
+    content: '';
+    width: 4px;
+    height: 28px;
+    background: linear-gradient(135deg, #4c63d2, #6366f1);
+    border-radius: 4px;
+}
+
+.tcp-view-all-link {
+    color: #4c63d2;
+    font-weight: 600;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: rgba(76, 99, 210, 0.08);
+}
+
+.tcp-view-all-link:hover {
+    background: rgba(76, 99, 210, 0.15);
+    transform: translateX(4px);
+}
+
+.tcp-view-all-link::after {
+    content: '→';
+    transition: transform 0.3s ease;
+}
+
+.tcp-view-all-link:hover::after {
+    transform: translateX(4px);
+}
+
+/* Recent Discussions List */
+.tcp-recent-discussions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tcp-discussion-preview {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.tcp-discussion-preview:hover {
+    background: #ffffff;
+    border-color: #e0e0e0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+}
+
+.tcp-discussion-preview .preview-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.tcp-discussion-preview .preview-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.tcp-discussion-preview .preview-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.tcp-discussion-preview .preview-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin: 0 0 6px 0;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.tcp-discussion-preview .preview-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.tcp-discussion-preview .preview-title a:hover {
+    color: #4c63d2;
+}
+
+.tcp-discussion-preview .preview-meta {
+    font-size: 13px;
+    color: #6b7280;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.tcp-discussion-preview .preview-meta .author-name {
+    color: #374151;
+    font-weight: 500;
+}
+
+.tcp-discussion-preview .preview-meta .time-ago {
+    color: #9ca3af;
+}
+
+.tcp-discussion-preview .preview-stats {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.tcp-discussion-preview .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.tcp-discussion-preview .stat-item svg {
+    width: 16px;
+    height: 16px;
+    opacity: 0.7;
+}
+
+.tcp-discussion-preview .preview-excerpt {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.6;
+    margin-bottom: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Discussion Tags/Labels */
+.tcp-discussion-preview .preview-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.tcp-discussion-preview .preview-tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tcp-discussion-preview .preview-tag.tag-question {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.tcp-discussion-preview .preview-tag.tag-discussion {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.tcp-discussion-preview .preview-tag.tag-announcement {
+    background: #fce7f3;
+    color: #db2777;
+}
+
+.tcp-discussion-preview .preview-tag.tag-solved {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.tcp-discussion-preview .preview-tag.tag-pinned {
+    background: #e0e7ff;
+    color: #4f46e5;
+}
+
+/* Empty State */
+.tcp-community-empty {
+    text-align: center;
+    padding: 48px 24px;
+    color: #6b7280;
+}
+
+.tcp-community-empty .empty-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tcp-community-empty .empty-icon svg {
+    width: 40px;
+    height: 40px;
+    color: #9ca3af;
+}
+
+.tcp-community-empty h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #374151;
+    margin: 0 0 8px 0;
+}
+
+.tcp-community-empty p {
+    margin: 0 0 20px 0;
+    font-size: 14px;
+}
+
+.tcp-start-discussion-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #4c63d2, #6366f1);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.tcp-start-discussion-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(76, 99, 210, 0.35);
+}
+
+/* Community Section Responsive */
+/* Community Locked State */
+.tcp-community-locked {
+    background: linear-gradient(135deg, #f8f9fa, #f3f4f6);
+    border-radius: 12px;
+    padding: 48px 24px;
+    text-align: center;
+    border: 2px dashed #e5e7eb;
+}
+
+.tcp-community-locked .dashicons {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #9ca3af;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.tcp-community-locked p {
+    color: #6b7280;
+    font-size: 16px;
+    margin: 0;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* Section intro text */
+.tcp-section-intro {
+    color: #6b7280;
+    font-size: 15px;
+    margin: -8px 0 24px 0;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Community section header icon */
+#community h2 .dashicons {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+    margin-right: 8px;
+    color: #4c63d2;
+}
+
+@media (max-width: 768px) {
+    .tcp-community-section {
+        padding: 20px;
+    }
+    
+    .tcp-community-section .section-header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+    }
+    
+    .tcp-community-section .section-header h3 {
+        font-size: 20px;
+    }
+    
+    .tcp-discussion-preview {
+        padding: 16px;
+    }
+    
+    .tcp-discussion-preview .preview-header {
+        gap: 10px;
+    }
+    
+    .tcp-discussion-preview .preview-avatar {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .tcp-discussion-preview .preview-title {
+        font-size: 15px;
+    }
+    
+    .tcp-discussion-preview .preview-meta {
+        flex-direction: column;
+        gap: 4px;
+        align-items: flex-start;
+    }
+    
+    .tcp-discussion-preview .preview-stats {
+        gap: 12px;
+    }
+    
+    .tcp-community-locked {
+        padding: 32px 16px;
+    }
+    
+    .tcp-community-locked .dashicons {
+        font-size: 36px;
+        width: 36px;
+        height: 36px;
+    }
+}

@@ -1,0 +1,33 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Composer
+/vendor/
+composer.lock
+
+# Node (if ever added)
+node_modules/
+
+# Build artifacts
+/dist/
+/build/
+
+# Local env / secrets
+.env
+.env.*
+
+# WordPress local/dev
+wp-config.php
+
+# Large/binary working assets (keep out of repo)
+/Zertifikate Bilder/
+
+# PHPUnit cache
+.phpunit.result.cache

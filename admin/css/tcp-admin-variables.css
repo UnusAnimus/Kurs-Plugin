@@ -1,0 +1,188 @@
+/**
+ * Theme Course Pro - Admin CSS Variables
+ * 
+ * Einheitliches Farbsystem für das Admin-Interface
+ * Harmoniert mit WordPress-Design und Frontend-Branding
+ *
+ * @package ThemeCoursePro
+ * @since 1.1.0
+ */
+
+:root {
+    /* ========================================
+       Brand Colors (konsistent mit Frontend)
+       ======================================== */
+    --tcp-brand-primary: #6366f1;        /* Indigo - Hauptfarbe */
+    --tcp-brand-primary-hover: #4f46e5;
+    --tcp-brand-primary-light: #818cf8;
+    --tcp-brand-primary-rgb: 99, 102, 241;
+    
+    --tcp-brand-secondary: #10b981;      /* Emerald - Erfolg/Positiv */
+    --tcp-brand-secondary-hover: #059669;
+    
+    --tcp-brand-accent: #f59e0b;         /* Amber - Akzent/Warnung */
+    --tcp-brand-accent-hover: #d97706;
+    
+    /* ========================================
+       Semantic Colors
+       ======================================== */
+    --tcp-success: #10b981;
+    --tcp-success-bg: #d1fae5;
+    --tcp-success-border: #6ee7b7;
+    
+    --tcp-warning: #f59e0b;
+    --tcp-warning-bg: #fef3c7;
+    --tcp-warning-border: #fcd34d;
+    
+    --tcp-danger: #ef4444;
+    --tcp-danger-bg: #fee2e2;
+    --tcp-danger-border: #fca5a5;
+    
+    --tcp-info: #3b82f6;
+    --tcp-info-bg: #dbeafe;
+    --tcp-info-border: #93c5fd;
+    
+    /* ========================================
+       Neutral Colors (WordPress-kompatibel)
+       ======================================== */
+    --tcp-white: #ffffff;
+    --tcp-gray-50: #f9fafb;
+    --tcp-gray-100: #f3f4f6;
+    --tcp-gray-200: #e5e7eb;
+    --tcp-gray-300: #d1d5db;
+    --tcp-gray-400: #9ca3af;
+    --tcp-gray-500: #6b7280;
+    --tcp-gray-600: #4b5563;
+    --tcp-gray-700: #374151;
+    --tcp-gray-800: #1f2937;
+    --tcp-gray-900: #111827;
+    
+    /* ========================================
+       WordPress Admin Integration
+       ======================================== */
+    --tcp-wp-blue: #2271b1;              /* WP Primary Blue */
+    --tcp-wp-blue-hover: #135e96;
+    --tcp-wp-admin-bg: #f0f0f1;
+    --tcp-wp-admin-menu-bg: #1d2327;
+    
+    /* ========================================
+       Surfaces & Backgrounds
+       ======================================== */
+    --tcp-surface: var(--tcp-white);
+    --tcp-surface-hover: var(--tcp-gray-50);
+    --tcp-surface-active: var(--tcp-gray-100);
+    --tcp-surface-elevated: var(--tcp-white);
+    --tcp-page-bg: var(--tcp-wp-admin-bg);
+    
+    /* ========================================
+       Borders
+       ======================================== */
+    --tcp-border-light: var(--tcp-gray-200);
+    --tcp-border: var(--tcp-gray-300);
+    --tcp-border-dark: var(--tcp-gray-400);
+    --tcp-border-focus: var(--tcp-brand-primary);
+    
+    /* ========================================
+       Text Colors
+       ======================================== */
+    --tcp-text-primary: var(--tcp-gray-900);
+    --tcp-text-secondary: var(--tcp-gray-600);
+    --tcp-text-muted: var(--tcp-gray-500);
+    --tcp-text-disabled: var(--tcp-gray-400);
+    --tcp-text-inverse: var(--tcp-white);
+    --tcp-text-link: var(--tcp-brand-primary);
+    --tcp-text-link-hover: var(--tcp-brand-primary-hover);
+    
+    /* ========================================
+       Spacing (8px Grid System)
+       ======================================== */
+    --tcp-space-1: 4px;
+    --tcp-space-2: 8px;
+    --tcp-space-3: 12px;
+    --tcp-space-4: 16px;
+    --tcp-space-5: 20px;
+    --tcp-space-6: 24px;
+    --tcp-space-8: 32px;
+    --tcp-space-10: 40px;
+    --tcp-space-12: 48px;
+    --tcp-space-16: 64px;
+    
+    /* ========================================
+       Border Radius
+       ======================================== */
+    --tcp-radius-sm: 4px;                /* Kleine Elemente, Badges */
+    --tcp-radius: 8px;                   /* Standard, Buttons, Inputs */
+    --tcp-radius-lg: 12px;               /* Karten, Modals */
+    --tcp-radius-xl: 16px;               /* Große Karten */
+    --tcp-radius-full: 9999px;           /* Pills, Avatare */
+    
+    /* ========================================
+       Shadows
+       ======================================== */
+    --tcp-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --tcp-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --tcp-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --tcp-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --tcp-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --tcp-shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+    
+    /* Brand Shadow (für Akzente) */
+    --tcp-shadow-brand: 0 4px 14px 0 rgba(var(--tcp-brand-primary-rgb), 0.25);
+    
+    /* ========================================
+       Transitions
+       ======================================== */
+    --tcp-transition-fast: 150ms ease;
+    --tcp-transition: 200ms ease;
+    --tcp-transition-slow: 300ms ease;
+    
+    /* ========================================
+       Typography
+       ======================================== */
+    --tcp-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+    --tcp-font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    
+    --tcp-text-xs: 11px;
+    --tcp-text-sm: 13px;
+    --tcp-text-base: 14px;
+    --tcp-text-lg: 16px;
+    --tcp-text-xl: 18px;
+    --tcp-text-2xl: 20px;
+    --tcp-text-3xl: 24px;
+    --tcp-text-4xl: 30px;
+    
+    --tcp-font-normal: 400;
+    --tcp-font-medium: 500;
+    --tcp-font-semibold: 600;
+    --tcp-font-bold: 700;
+    
+    --tcp-leading-tight: 1.25;
+    --tcp-leading-normal: 1.5;
+    --tcp-leading-relaxed: 1.625;
+    
+    /* ========================================
+       Z-Index Scale
+       ======================================== */
+    --tcp-z-dropdown: 100;
+    --tcp-z-sticky: 200;
+    --tcp-z-modal: 300;
+    --tcp-z-tooltip: 400;
+    --tcp-z-toast: 500;
+}
+
+/* ========================================
+   Dark Mode Support (optional, für Zukunft)
+   ======================================== */
+@media (prefers-color-scheme: dark) {
+    :root.tcp-dark-mode {
+        --tcp-surface: var(--tcp-gray-800);
+        --tcp-surface-hover: var(--tcp-gray-700);
+        --tcp-surface-active: var(--tcp-gray-600);
+        --tcp-page-bg: var(--tcp-gray-900);
+        --tcp-border-light: var(--tcp-gray-700);
+        --tcp-border: var(--tcp-gray-600);
+        --tcp-text-primary: var(--tcp-gray-100);
+        --tcp-text-secondary: var(--tcp-gray-300);
+        --tcp-text-muted: var(--tcp-gray-400);
+    }
+}

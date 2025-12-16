@@ -1,0 +1,359 @@
+/**
+ * Theme Course Pro - Tooltips
+ * 
+ * Pure CSS Tooltip System
+ * Keine JavaScript-Abhängigkeit
+ *
+ * @package ThemeCoursePro
+ * @since 1.2.0
+ */
+
+/* ========================================
+   Tooltip Base Styles
+   ======================================== */
+
+/* Element mit Tooltip */
+[data-tooltip] {
+    position: relative;
+    cursor: help;
+}
+
+/* Tooltip Container */
+[data-tooltip]::before,
+[data-tooltip]::after {
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 99999;
+}
+
+/* Tooltip Content (Pseudo-Element) */
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    padding: 8px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-width: 280px;
+    text-align: center;
+}
+
+/* Tooltip Arrow */
+[data-tooltip]::before {
+    content: '';
+    border: 6px solid transparent;
+}
+
+/* ========================================
+   Default Position: Top (Oben)
+   ======================================== */
+[data-tooltip]::after {
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+}
+
+[data-tooltip]::before {
+    bottom: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    border-top-color: #1e293b;
+}
+
+/* Hover State */
+[data-tooltip]:hover::before,
+[data-tooltip]:hover::after,
+[data-tooltip]:focus::before,
+[data-tooltip]:focus::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+[data-tooltip]:hover::after,
+[data-tooltip]:focus::after {
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ========================================
+   Position: Bottom (Unten)
+   ======================================== */
+[data-tooltip-position="bottom"]::after {
+    top: calc(100% + 8px);
+    bottom: auto;
+    transform: translateX(-50%) translateY(-4px);
+}
+
+[data-tooltip-position="bottom"]::before {
+    top: calc(100% + 2px);
+    bottom: auto;
+    border-top-color: transparent;
+    border-bottom-color: #1e293b;
+}
+
+[data-tooltip-position="bottom"]:hover::after,
+[data-tooltip-position="bottom"]:focus::after {
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ========================================
+   Position: Left (Links)
+   ======================================== */
+[data-tooltip-position="left"]::after {
+    right: calc(100% + 8px);
+    left: auto;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%) translateX(4px);
+}
+
+[data-tooltip-position="left"]::before {
+    right: calc(100% + 2px);
+    left: auto;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    border-top-color: transparent;
+    border-left-color: #1e293b;
+}
+
+[data-tooltip-position="left"]:hover::after,
+[data-tooltip-position="left"]:focus::after {
+    transform: translateY(-50%) translateX(0);
+}
+
+/* ========================================
+   Position: Right (Rechts)
+   ======================================== */
+[data-tooltip-position="right"]::after {
+    left: calc(100% + 8px);
+    right: auto;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%) translateX(-4px);
+}
+
+[data-tooltip-position="right"]::before {
+    left: calc(100% + 2px);
+    right: auto;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    border-top-color: transparent;
+    border-right-color: #1e293b;
+}
+
+[data-tooltip-position="right"]:hover::after,
+[data-tooltip-position="right"]:focus::after {
+    transform: translateY(-50%) translateX(0);
+}
+
+/* ========================================
+   Tooltip Variants
+   ======================================== */
+
+/* Warning Tooltip (Rot) */
+[data-tooltip-type="warning"]::after {
+    background: #dc2626;
+}
+
+[data-tooltip-type="warning"]::before {
+    border-top-color: #dc2626;
+}
+
+[data-tooltip-type="warning"][data-tooltip-position="bottom"]::before {
+    border-top-color: transparent;
+    border-bottom-color: #dc2626;
+}
+
+[data-tooltip-type="warning"][data-tooltip-position="left"]::before {
+    border-top-color: transparent;
+    border-left-color: #dc2626;
+}
+
+[data-tooltip-type="warning"][data-tooltip-position="right"]::before {
+    border-top-color: transparent;
+    border-right-color: #dc2626;
+}
+
+/* Success Tooltip (Grün) */
+[data-tooltip-type="success"]::after {
+    background: #059669;
+}
+
+[data-tooltip-type="success"]::before {
+    border-top-color: #059669;
+}
+
+[data-tooltip-type="success"][data-tooltip-position="bottom"]::before {
+    border-top-color: transparent;
+    border-bottom-color: #059669;
+}
+
+/* Info Tooltip (Blau) */
+[data-tooltip-type="info"]::after {
+    background: #2563eb;
+}
+
+[data-tooltip-type="info"]::before {
+    border-top-color: #2563eb;
+}
+
+[data-tooltip-type="info"][data-tooltip-position="bottom"]::before {
+    border-top-color: transparent;
+    border-bottom-color: #2563eb;
+}
+
+/* Help Tooltip (Mit Icon-Platz) */
+[data-tooltip-type="help"]::after {
+    text-align: left;
+    white-space: normal;
+    max-width: 260px;
+}
+
+/* ========================================
+   Multi-line Tooltips
+   ======================================== */
+[data-tooltip-multiline]::after {
+    white-space: normal;
+    text-align: left;
+    width: max-content;
+    max-width: 280px;
+}
+
+/* ========================================
+   Button Tooltips (Icon-Only Buttons)
+   ======================================== */
+.button[data-tooltip],
+button[data-tooltip] {
+    cursor: pointer;
+}
+
+.button[data-tooltip]::after,
+button[data-tooltip]::after {
+    font-weight: 500;
+}
+
+/* Für Icon-Only Buttons */
+.tcp-btn-icon[data-tooltip],
+.button:not(.button-primary)[data-tooltip]:has(.dashicons:only-child) {
+    cursor: pointer;
+}
+
+/* ========================================
+   Help Icon Tooltips
+   ======================================== */
+.tcp-help-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin-left: 6px;
+    background: #e5e7eb;
+    border-radius: 50%;
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: help;
+    vertical-align: middle;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tcp-help-icon:hover {
+    background: #6366f1;
+    color: #ffffff;
+}
+
+.tcp-help-icon::after {
+    content: '?';
+}
+
+/* ========================================
+   Shortcode Tooltip
+   ======================================== */
+.tcp-shortcode-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+    font-size: 13px;
+    color: #475569;
+}
+
+.tcp-shortcode-hint code {
+    background: #e2e8f0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.tcp-shortcode-hint .tcp-copy-btn {
+    padding: 4px 8px;
+    background: transparent;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+}
+
+.tcp-shortcode-hint .tcp-copy-btn:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+/* ========================================
+   Responsive Adjustments
+   ======================================== */
+@media (max-width: 782px) {
+    /* Tooltips auf Mobile etwas größer */
+    [data-tooltip]::after {
+        font-size: 13px;
+        padding: 10px 14px;
+        max-width: 220px;
+    }
+    
+    /* Auf Touch-Geräten: Tap statt Hover */
+    [data-tooltip]:active::before,
+    [data-tooltip]:active::after {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* ========================================
+   Accessibility - Reduced Motion
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+    [data-tooltip]::before,
+    [data-tooltip]::after {
+        transition: opacity 0.1s ease;
+    }
+    
+    [data-tooltip]:hover::after,
+    [data-tooltip]:focus::after {
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* ========================================
+   Print - Hide Tooltips
+   ======================================== */
+@media print {
+    [data-tooltip]::before,
+    [data-tooltip]::after {
+        display: none;
+    }
+}

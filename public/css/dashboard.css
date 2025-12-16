@@ -1,0 +1,1316 @@
+/**
+ * Theme Course Pro - Student Dashboard
+ * Modern, responsive dashboard styling
+ */
+
+/* ========================================
+   CSS Variables
+   ======================================== */
+:root {
+    --tcp-primary: #6366f1;
+    --tcp-primary-dark: #4f46e5;
+    --tcp-primary-light: #818cf8;
+    --tcp-secondary: #10b981;
+    --tcp-accent: #f59e0b;
+    --tcp-danger: #ef4444;
+    --tcp-gray-50: #f9fafb;
+    --tcp-gray-100: #f3f4f6;
+    --tcp-gray-200: #e5e7eb;
+    --tcp-gray-300: #d1d5db;
+    --tcp-gray-400: #9ca3af;
+    --tcp-gray-500: #6b7280;
+    --tcp-gray-600: #4b5563;
+    --tcp-gray-700: #374151;
+    --tcp-gray-800: #1f2937;
+    --tcp-gray-900: #111827;
+    --tcp-white: #ffffff;
+    --tcp-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --tcp-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --tcp-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --tcp-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --tcp-radius: 12px;
+    --tcp-radius-sm: 8px;
+    --tcp-radius-lg: 16px;
+    --tcp-transition: all 0.2s ease;
+}
+
+/* ========================================
+   Dashboard Layout
+   ======================================== */
+.tcp-dashboard {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (max-width: 1024px) {
+    .tcp-dashboard {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+}
+
+/* ========================================
+   Sidebar
+   ======================================== */
+.tcp-dashboard-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+@media (max-width: 1024px) {
+    .tcp-dashboard-sidebar {
+        order: -1;
+    }
+}
+
+/* User Card */
+.tcp-user-card {
+    background: linear-gradient(135deg, var(--tcp-primary) 0%, var(--tcp-primary-dark) 100%);
+    border-radius: var(--tcp-radius-lg);
+    padding: 24px;
+    color: var(--tcp-white);
+    text-align: center;
+}
+
+.tcp-user-avatar {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.tcp-user-avatar img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+}
+
+.tcp-user-level {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    background: var(--tcp-accent);
+    color: var(--tcp-gray-900);
+    font-size: 12px;
+    font-weight: 700;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--tcp-white);
+}
+
+.tcp-user-info h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.tcp-user-points {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.tcp-points-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tcp-points-icon .tcp-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Navigation */
+.tcp-dashboard-nav {
+    background: var(--tcp-white);
+    border-radius: var(--tcp-radius);
+    padding: 8px;
+    box-shadow: var(--tcp-shadow);
+}
+
+.tcp-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--tcp-gray-600);
+    text-decoration: none;
+    border-radius: var(--tcp-radius-sm);
+    transition: var(--tcp-transition);
+    font-weight: 500;
+}
+
+.tcp-nav-item:hover {
+    background: var(--tcp-gray-100);
+    color: var(--tcp-gray-900);
+}
+
+.tcp-nav-item.active {
+    background: var(--tcp-primary);
+    color: var(--tcp-white);
+}
+
+.tcp-nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tcp-nav-icon .tcp-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Streak Widget */
+.tcp-streak-widget {
+    background: var(--tcp-white);
+    border-radius: var(--tcp-radius);
+    box-shadow: var(--tcp-shadow);
+    overflow: hidden;
+}
+
+.tcp-streak-card {
+    padding: 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: var(--tcp-white);
+}
+
+.tcp-streak-flame {
+    font-size: 40px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: center;
+}
+
+.tcp-streak-flame .tcp-icon,
+.tcp-streak-flame svg {
+    width: 64px !important;
+    height: 64px !important;
+}
+
+.tcp-streak-count {
+    font-size: 36px;
+    font-weight: 700;
+    display: block;
+}
+
+.tcp-streak-label {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.tcp-streak-best {
+    font-size: 12px;
+    margin-top: 8px;
+    opacity: 0.8;
+}
+
+/* ========================================
+   Main Content
+   ======================================== */
+.tcp-dashboard-main {
+    min-width: 0;
+}
+
+.tcp-tab-content {
+    background: var(--tcp-white);
+    border-radius: var(--tcp-radius-lg);
+    padding: 32px;
+    box-shadow: var(--tcp-shadow);
+}
+
+.tcp-tab-title {
+    margin: 0 0 24px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--tcp-gray-900);
+}
+
+.tcp-tab-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* ========================================
+   Stats Grid
+   ======================================== */
+.tcp-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.tcp-stat-card {
+    background: var(--tcp-gray-50);
+    border-radius: var(--tcp-radius);
+    padding: 20px;
+    text-align: center;
+    transition: var(--tcp-transition);
+}
+
+.tcp-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--tcp-shadow-md);
+}
+
+.tcp-stat-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.tcp-stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--tcp-gray-900);
+}
+
+.tcp-stat-label {
+    font-size: 13px;
+    color: var(--tcp-gray-500);
+    margin-top: 4px;
+}
+
+.tcp-stat-courses .tcp-stat-icon { background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.tcp-stat-completed .tcp-stat-icon { background: linear-gradient(135deg, #10b981, #34d399); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.tcp-stat-certificates .tcp-stat-icon { background: linear-gradient(135deg, #f59e0b, #fbbf24); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.tcp-stat-hours .tcp-stat-icon { background: linear-gradient(135deg, #ef4444, #f87171); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* ========================================
+   Sections
+   ======================================== */
+.tcp-section {
+    margin-bottom: 32px;
+}
+
+.tcp-section:last-child {
+    margin-bottom: 0;
+}
+
+.tcp-section h3 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--tcp-gray-800);
+}
+
+.tcp-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.tcp-section-header h3 {
+    margin: 0;
+}
+
+.tcp-link {
+    color: var(--tcp-primary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.tcp-link:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   Course Cards
+   ======================================== */
+.tcp-courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.tcp-courses-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.tcp-course-card {
+    background: var(--tcp-white);
+    border-radius: var(--tcp-radius);
+    overflow: hidden;
+    box-shadow: var(--tcp-shadow);
+    transition: var(--tcp-transition);
+    border: 1px solid var(--tcp-gray-200);
+}
+
+.tcp-course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--tcp-shadow-lg);
+}
+
+.tcp-course-thumb {
+    position: relative;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: var(--tcp-gray-100);
+}
+
+.tcp-course-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tcp-course-thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    background: linear-gradient(135deg, var(--tcp-gray-100) 0%, var(--tcp-gray-200) 100%);
+}
+
+.tcp-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tcp-badge-completed {
+    background: var(--tcp-secondary);
+    color: var(--tcp-white);
+}
+
+.tcp-badge-free {
+    background: var(--tcp-accent);
+    color: var(--tcp-gray-900);
+}
+
+.tcp-course-body {
+    padding: 20px;
+}
+
+.tcp-course-title {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.tcp-course-title a {
+    color: var(--tcp-gray-900);
+    text-decoration: none;
+}
+
+.tcp-course-title a:hover {
+    color: var(--tcp-primary);
+}
+
+/* Progress Bar */
+.tcp-progress-bar-container {
+    height: 8px;
+    background: var(--tcp-gray-200);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.tcp-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--tcp-primary), var(--tcp-primary-light));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.tcp-progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--tcp-gray-500);
+}
+
+.tcp-course-actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+}
+
+/* Mini Course Card */
+.tcp-course-card-mini {
+    background: var(--tcp-gray-50);
+    border-radius: var(--tcp-radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.tcp-course-card-mini .tcp-course-thumb {
+    aspect-ratio: 16/10;
+}
+
+.tcp-progress-overlay {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+}
+
+.tcp-progress-circle {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--tcp-primary);
+    box-shadow: var(--tcp-shadow-md);
+}
+
+.tcp-course-card-mini .tcp-course-info {
+    padding: 16px;
+}
+
+.tcp-course-card-mini h4 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--tcp-gray-900);
+}
+
+.tcp-course-meta {
+    font-size: 13px;
+    color: var(--tcp-gray-500);
+    margin-bottom: 12px;
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+.tcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: var(--tcp-radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: var(--tcp-transition);
+}
+
+.tcp-btn-primary {
+    background: var(--tcp-primary);
+    color: var(--tcp-white);
+}
+
+.tcp-btn-primary:hover {
+    background: var(--tcp-primary-dark);
+    color: var(--tcp-white);
+}
+
+.tcp-btn-secondary {
+    background: var(--tcp-gray-200);
+    color: var(--tcp-gray-700);
+}
+
+.tcp-btn-secondary:hover {
+    background: var(--tcp-gray-300);
+}
+
+.tcp-btn-outline {
+    background: transparent;
+    color: var(--tcp-primary);
+    border: 2px solid var(--tcp-primary);
+}
+
+.tcp-btn-outline:hover {
+    background: var(--tcp-primary);
+    color: var(--tcp-white);
+}
+
+.tcp-btn-sm {
+    padding: 8px 16px;
+    font-size: 13px;
+}
+
+.tcp-btn-xs {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+/* ========================================
+   Sessions
+   ======================================== */
+.tcp-sessions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tcp-session-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--tcp-gray-50);
+    border-radius: var(--tcp-radius-sm);
+    transition: var(--tcp-transition);
+}
+
+.tcp-session-item:hover {
+    background: var(--tcp-gray-100);
+}
+
+.tcp-session-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--tcp-primary);
+    color: var(--tcp-white);
+    padding: 8px 12px;
+    border-radius: var(--tcp-radius-sm);
+    min-width: 50px;
+}
+
+.tcp-date-day {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.tcp-date-month {
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.tcp-session-info {
+    flex: 1;
+}
+
+.tcp-session-info h4 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--tcp-gray-900);
+}
+
+.tcp-session-time {
+    font-size: 13px;
+    color: var(--tcp-gray-500);
+}
+
+/* ========================================
+   Activity Feed
+   ======================================== */
+.tcp-activity-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tcp-activity-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    background: var(--tcp-gray-50);
+    border-radius: var(--tcp-radius-sm);
+}
+
+.tcp-activity-icon {
+    font-size: 20px;
+}
+
+.tcp-activity-content {
+    flex: 1;
+}
+
+.tcp-activity-content p {
+    margin: 0 0 4px;
+    font-size: 14px;
+    color: var(--tcp-gray-700);
+}
+
+.tcp-activity-time {
+    font-size: 12px;
+    color: var(--tcp-gray-400);
+}
+
+/* ========================================
+   Certificates
+   ======================================== */
+.tcp-certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.tcp-certificate-card {
+    background: var(--tcp-gray-50);
+    border-radius: var(--tcp-radius);
+    overflow: hidden;
+    text-align: center;
+}
+
+.tcp-certificate-preview {
+    padding: 32px;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+}
+
+.tcp-certificate-icon {
+    font-size: 64px;
+}
+
+.tcp-certificate-info {
+    padding: 20px;
+}
+
+.tcp-certificate-info h4 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--tcp-gray-900);
+}
+
+.tcp-certificate-number {
+    font-size: 13px;
+    color: var(--tcp-gray-500);
+    font-family: monospace;
+}
+
+.tcp-certificate-date {
+    font-size: 13px;
+    color: var(--tcp-gray-500);
+    margin: 8px 0 16px;
+}
+
+.tcp-certificate-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+/* ========================================
+   Achievements
+   ======================================== */
+.tcp-level-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+    background: linear-gradient(135deg, var(--tcp-primary) 0%, var(--tcp-primary-dark) 100%);
+    border-radius: var(--tcp-radius);
+    color: var(--tcp-white);
+}
+
+.tcp-level-badge {
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tcp-level-number {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.tcp-level-info {
+    flex: 1;
+}
+
+.tcp-level-info h3 {
+    margin: 0 0 12px;
+    color: var(--tcp-white);
+}
+
+.tcp-level-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tcp-level-progress .tcp-progress-bar-container {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.tcp-level-progress .tcp-progress-bar {
+    background: var(--tcp-white);
+}
+
+.tcp-level-progress span {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.tcp-badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.tcp-badge-card {
+    text-align: center;
+    padding: 20px;
+    background: var(--tcp-gray-50);
+    border-radius: var(--tcp-radius);
+    transition: var(--tcp-transition);
+}
+
+.tcp-badge-card.locked {
+    opacity: 0.5;
+    filter: grayscale(1);
+}
+
+.tcp-badge-card.earned:hover {
+    transform: scale(1.05);
+}
+
+.tcp-badge-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+.tcp-badge-icon img {
+    width: 48px;
+    height: 48px;
+}
+
+.tcp-badge-card h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tcp-gray-900);
+}
+
+.tcp-badge-card p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--tcp-gray-500);
+}
+
+.tcp-badge-date {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--tcp-gray-400);
+}
+
+/* ========================================
+   Points Summary
+   ======================================== */
+.tcp-points-summary {
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+    background: var(--tcp-gray-50);
+    border-radius: var(--tcp-radius);
+}
+
+.tcp-points-total {
+    text-align: center;
+}
+
+.tcp-points-icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.tcp-points-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--tcp-accent);
+    display: block;
+}
+
+.tcp-points-label {
+    font-size: 14px;
+    color: var(--tcp-gray-500);
+}
+
+/* ========================================
+   Weekly Chart
+   ======================================== */
+.tcp-weekly-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 150px;
+    padding: 20px;
+    background: var(--tcp-gray-50);
+    border-radius: var(--tcp-radius);
+}
+
+.tcp-chart-bar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+}
+
+.tcp-bar-fill {
+    width: 100%;
+    background: linear-gradient(180deg, var(--tcp-primary), var(--tcp-primary-light));
+    border-radius: 4px 4px 0 0;
+    margin-top: auto;
+    min-height: 4px;
+    transition: height 0.5s ease;
+}
+
+.tcp-bar-label {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--tcp-gray-500);
+    font-weight: 500;
+}
+
+/* ========================================
+   Progress List
+   ======================================== */
+.tcp-progress-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tcp-progress-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px;
+    background: var(--tcp-gray-50);
+    border-radius: var(--tcp-radius-sm);
+}
+
+.tcp-progress-course-info {
+    min-width: 200px;
+}
+
+.tcp-progress-course-info h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tcp-gray-900);
+}
+
+.tcp-progress-detail {
+    font-size: 12px;
+    color: var(--tcp-gray-500);
+}
+
+.tcp-progress-bar-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tcp-progress-bar-wrapper .tcp-progress-bar-container {
+    flex: 1;
+}
+
+.tcp-progress-percent {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tcp-primary);
+    min-width: 40px;
+    text-align: right;
+}
+
+/* ========================================
+   Notes
+   ======================================== */
+.tcp-notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tcp-note-card {
+    background: var(--tcp-gray-50);
+    border-radius: var(--tcp-radius);
+    border-left: 4px solid var(--tcp-primary);
+    overflow: hidden;
+}
+
+.tcp-note-header {
+    padding: 12px 16px;
+    background: var(--tcp-gray-100);
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.tcp-note-course {
+    font-weight: 600;
+    color: var(--tcp-gray-700);
+}
+
+.tcp-note-lesson {
+    color: var(--tcp-gray-500);
+}
+
+.tcp-note-content {
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--tcp-gray-700);
+}
+
+.tcp-note-content p {
+    margin: 0;
+}
+
+.tcp-note-footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--tcp-gray-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tcp-note-date {
+    font-size: 12px;
+    color: var(--tcp-gray-400);
+}
+
+/* ========================================
+   Settings Form
+   ======================================== */
+.tcp-settings-form {
+    max-width: 600px;
+}
+
+.tcp-form-row {
+    margin-bottom: 20px;
+}
+
+.tcp-form-row label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--tcp-gray-700);
+}
+
+.tcp-form-row input[type="text"],
+.tcp-form-row input[type="email"],
+.tcp-form-row textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--tcp-gray-300);
+    border-radius: var(--tcp-radius-sm);
+    font-size: 14px;
+    transition: var(--tcp-transition);
+}
+
+.tcp-form-row input:focus,
+.tcp-form-row textarea:focus {
+    outline: none;
+    border-color: var(--tcp-primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.tcp-checkbox-row label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.tcp-checkbox-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--tcp-primary);
+}
+
+.tcp-form-actions {
+    margin-top: 24px;
+}
+
+.tcp-danger-zone {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--tcp-gray-200);
+}
+
+/* ========================================
+   Filter Buttons
+   ======================================== */
+.tcp-tab-filters {
+    display: flex;
+    gap: 8px;
+}
+
+.tcp-filter-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    background: var(--tcp-gray-100);
+    color: var(--tcp-gray-600);
+    transition: var(--tcp-transition);
+}
+
+.tcp-filter-btn:hover {
+    background: var(--tcp-gray-200);
+    color: var(--tcp-gray-800);
+}
+
+.tcp-filter-btn.active {
+    background: var(--tcp-primary);
+    color: var(--tcp-white);
+}
+
+/* ========================================
+   Empty States
+   ======================================== */
+.tcp-empty-state {
+    text-align: center;
+    padding: 32px;
+    color: var(--tcp-gray-500);
+}
+
+.tcp-empty-state-box {
+    text-align: center;
+    padding: 48px 24px;
+    background: var(--tcp-gray-50);
+    border-radius: var(--tcp-radius);
+}
+
+.tcp-empty-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+
+.tcp-empty-state-box h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: var(--tcp-gray-700);
+}
+
+.tcp-empty-state-box p {
+    margin: 0 0 20px;
+    color: var(--tcp-gray-500);
+}
+
+/* ========================================
+   Login Required Box
+   ======================================== */
+.tcp-login-required-box {
+    max-width: 400px;
+    margin: 48px auto;
+    text-align: center;
+    padding: 48px 32px;
+    background: var(--tcp-white);
+    border-radius: var(--tcp-radius-lg);
+    box-shadow: var(--tcp-shadow-lg);
+}
+
+.tcp-login-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+
+.tcp-login-required-box h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    color: var(--tcp-gray-900);
+}
+
+.tcp-login-required-box p {
+    margin: 0 0 24px;
+    color: var(--tcp-gray-500);
+}
+
+.tcp-login-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* ========================================
+   Recommendations
+   ======================================== */
+.tcp-recommendations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.tcp-recommendation-card {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    background: var(--tcp-gray-50);
+    border-radius: var(--tcp-radius-sm);
+    transition: var(--tcp-transition);
+}
+
+.tcp-recommendation-card:hover {
+    background: var(--tcp-gray-100);
+}
+
+.tcp-rec-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--tcp-radius-sm);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.tcp-rec-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tcp-rec-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tcp-rec-info h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tcp-gray-900);
+}
+
+/* ========================================
+   Sessions Grid & Compact List
+   ======================================== */
+.tcp-sessions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.tcp-session-card {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    background: var(--tcp-gray-50);
+    border-radius: var(--tcp-radius);
+}
+
+.tcp-session-date-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--tcp-primary);
+    color: var(--tcp-white);
+    padding: 12px 16px;
+    border-radius: var(--tcp-radius-sm);
+    min-width: 60px;
+}
+
+.tcp-session-body {
+    flex: 1;
+}
+
+.tcp-session-body h4 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--tcp-gray-900);
+}
+
+.tcp-sessions-list-compact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tcp-session-item-compact {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background: var(--tcp-gray-50);
+    border-radius: var(--tcp-radius-sm);
+}
+
+.tcp-session-title {
+    flex: 1;
+    font-weight: 500;
+    color: var(--tcp-gray-700);
+}
+
+.tcp-session-date {
+    color: var(--tcp-gray-500);
+    font-size: 13px;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+@media (max-width: 768px) {
+    .tcp-tab-content {
+        padding: 20px;
+    }
+    
+    .tcp-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .tcp-courses-grid,
+    .tcp-courses-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .tcp-tab-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .tcp-level-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .tcp-progress-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .tcp-progress-bar-wrapper {
+        width: 100%;
+    }
+    
+    .tcp-progress-course-info {
+        min-width: auto;
+    }
+}

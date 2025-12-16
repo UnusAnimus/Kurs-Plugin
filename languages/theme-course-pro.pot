@@ -1,0 +1,555 @@
+# Copyright (C) 2024 Theme Course Pro
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Theme Course Pro 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: theme-course-pro.php:100
+msgid "Theme Course Pro"
+msgstr ""
+
+#: includes/class-tcp-activator.php:50
+msgid "Kurse"
+msgstr ""
+
+#: includes/class-tcp-activator.php:51
+msgid "Meine Kurse"
+msgstr ""
+
+#: includes/class-tcp-activator.php:52
+msgid "Schüler-Dashboard"
+msgstr ""
+
+#: includes/post-types/class-tcp-course.php:30
+msgid "Kurs"
+msgstr ""
+
+#: includes/post-types/class-tcp-course.php:31
+msgid "Neuen Kurs erstellen"
+msgstr ""
+
+#: includes/post-types/class-tcp-course.php:32
+msgid "Kurs bearbeiten"
+msgstr ""
+
+#: includes/post-types/class-tcp-course.php:33
+msgid "Neuer Kurs"
+msgstr ""
+
+#: includes/post-types/class-tcp-course.php:34
+msgid "Alle Kurse"
+msgstr ""
+
+#: includes/post-types/class-tcp-course.php:35
+msgid "Kurs anzeigen"
+msgstr ""
+
+#: includes/post-types/class-tcp-course.php:36
+msgid "Kurse durchsuchen"
+msgstr ""
+
+#: includes/post-types/class-tcp-course.php:37
+msgid "Keine Kurse gefunden"
+msgstr ""
+
+#: includes/post-types/class-tcp-lesson.php:30
+msgid "Lektion"
+msgstr ""
+
+#: includes/post-types/class-tcp-lesson.php:31
+msgid "Lektionen"
+msgstr ""
+
+#: includes/post-types/class-tcp-lesson.php:32
+msgid "Neue Lektion erstellen"
+msgstr ""
+
+#: includes/post-types/class-tcp-lesson.php:33
+msgid "Lektion bearbeiten"
+msgstr ""
+
+#: includes/post-types/class-tcp-lesson.php:34
+msgid "Neue Lektion"
+msgstr ""
+
+#: includes/post-types/class-tcp-lesson.php:35
+msgid "Alle Lektionen"
+msgstr ""
+
+#: includes/post-types/class-tcp-quiz.php:30
+msgid "Quiz"
+msgstr ""
+
+#: includes/post-types/class-tcp-quiz.php:31
+msgid "Quizze"
+msgstr ""
+
+#: includes/post-types/class-tcp-quiz.php:32
+msgid "Neues Quiz erstellen"
+msgstr ""
+
+#: includes/post-types/class-tcp-quiz.php:33
+msgid "Quiz bearbeiten"
+msgstr ""
+
+#: admin/class-tcp-admin-menu.php:50
+msgid "Dashboard"
+msgstr ""
+
+#: admin/class-tcp-admin-menu.php:60
+msgid "Schüler"
+msgstr ""
+
+#: admin/class-tcp-admin-menu.php:70
+msgid "Zertifikate"
+msgstr ""
+
+#: admin/class-tcp-admin-menu.php:80
+msgid "Einnahmen"
+msgstr ""
+
+#: admin/class-tcp-admin-menu.php:90
+msgid "Gamification"
+msgstr ""
+
+#: admin/class-tcp-admin-menu.php:100
+msgid "Analysen"
+msgstr ""
+
+#: admin/class-tcp-admin-menu.php:110
+msgid "Einstellungen"
+msgstr ""
+
+#: admin/class-tcp-admin-settings.php:100
+msgid "Allgemein"
+msgstr ""
+
+#: admin/class-tcp-admin-settings.php:110
+msgid "Kurse"
+msgstr ""
+
+#: admin/class-tcp-admin-settings.php:120
+msgid "Zahlungen"
+msgstr ""
+
+#: admin/class-tcp-admin-settings.php:130
+msgid "E-Mails"
+msgstr ""
+
+#: admin/class-tcp-admin-settings.php:140
+msgid "KI-Assistent"
+msgstr ""
+
+#: admin/class-tcp-admin-settings.php:150
+msgid "Design"
+msgstr ""
+
+#: admin/class-tcp-admin-settings.php:200
+msgid "Seitentitel"
+msgstr ""
+
+#: admin/class-tcp-admin-settings.php:210
+msgid "Primärfarbe"
+msgstr ""
+
+#: admin/class-tcp-admin-settings.php:220
+msgid "Logo"
+msgstr ""
+
+#: admin/class-tcp-admin-settings.php:300
+msgid "OpenAI API-Key"
+msgstr ""
+
+#: admin/class-tcp-admin-settings.php:310
+msgid "KI-Modell"
+msgstr ""
+
+#: admin/class-tcp-admin-settings.php:320
+msgid "Maximale Tokens"
+msgstr ""
+
+#: admin/views/dashboard.php:10
+msgid "Willkommen bei Theme Course Pro"
+msgstr ""
+
+#: admin/views/dashboard.php:20
+msgid "Aktive Kurse"
+msgstr ""
+
+#: admin/views/dashboard.php:30
+msgid "Eingeschriebene Schüler"
+msgstr ""
+
+#: admin/views/dashboard.php:40
+msgid "Abschlussquote"
+msgstr ""
+
+#: admin/views/dashboard.php:50
+msgid "Gesamteinnahmen"
+msgstr ""
+
+#: admin/views/students.php:10
+msgid "Alle Schüler"
+msgstr ""
+
+#: admin/views/students.php:20
+msgid "Schüler suchen..."
+msgstr ""
+
+#: admin/views/students.php:30
+msgid "Name"
+msgstr ""
+
+#: admin/views/students.php:40
+msgid "E-Mail"
+msgstr ""
+
+#: admin/views/students.php:50
+msgid "Eingeschriebene Kurse"
+msgstr ""
+
+#: admin/views/students.php:60
+msgid "Fortschritt"
+msgstr ""
+
+#: admin/views/students.php:70
+msgid "Registriert am"
+msgstr ""
+
+#: admin/views/students.php:80
+msgid "Aktionen"
+msgstr ""
+
+#: admin/views/certificates.php:10
+msgid "Zertifikat-Verwaltung"
+msgstr ""
+
+#: admin/views/certificates.php:20
+msgid "Zertifikat erstellen"
+msgstr ""
+
+#: admin/views/certificates.php:30
+msgid "Zertifikat-Vorlage"
+msgstr ""
+
+#: admin/views/earnings.php:10
+msgid "Einnahmen-Übersicht"
+msgstr ""
+
+#: admin/views/earnings.php:20
+msgid "Gesamteinnahmen"
+msgstr ""
+
+#: admin/views/earnings.php:30
+msgid "Diesen Monat"
+msgstr ""
+
+#: admin/views/earnings.php:40
+msgid "Durchschnittlicher Kurspreis"
+msgstr ""
+
+#: admin/views/gamification.php:10
+msgid "Badges"
+msgstr ""
+
+#: admin/views/gamification.php:20
+msgid "Punkte"
+msgstr ""
+
+#: admin/views/gamification.php:30
+msgid "Leaderboard"
+msgstr ""
+
+#: admin/views/gamification.php:40
+msgid "Badge hinzufügen"
+msgstr ""
+
+#: admin/views/gamification.php:50
+msgid "Erster Kurs"
+msgstr ""
+
+#: admin/views/gamification.php:60
+msgid "Ersten Kurs abgeschlossen"
+msgstr ""
+
+#: admin/views/gamification.php:70
+msgid "Bücherwurm"
+msgstr ""
+
+#: admin/views/gamification.php:80
+msgid "5 Kurse abgeschlossen"
+msgstr ""
+
+#: admin/views/gamification.php:90
+msgid "7-Tage-Streak"
+msgstr ""
+
+#: admin/views/gamification.php:100
+msgid "7 Tage am Stück gelernt"
+msgstr ""
+
+#: admin/views/gamification.php:110
+msgid "Perfekt!"
+msgstr ""
+
+#: admin/views/gamification.php:120
+msgid "Quiz mit 100% bestanden"
+msgstr ""
+
+#: admin/views/gamification.php:130
+msgid "Experte"
+msgstr ""
+
+#: admin/views/gamification.php:140
+msgid "10 Kurse abgeschlossen"
+msgstr ""
+
+#: admin/views/gamification.php:200
+msgid "Punkte-Einstellungen"
+msgstr ""
+
+#: admin/views/gamification.php:210
+msgid "Lektion abgeschlossen"
+msgstr ""
+
+#: admin/views/gamification.php:220
+msgid "Quiz bestanden"
+msgstr ""
+
+#: admin/views/gamification.php:230
+msgid "Kurs abgeschlossen"
+msgstr ""
+
+#: admin/views/gamification.php:240
+msgid "Täglicher Login"
+msgstr ""
+
+#: admin/views/analytics.php:10
+msgid "Analysen & Berichte"
+msgstr ""
+
+#: admin/views/analytics.php:20
+msgid "Zeitraum:"
+msgstr ""
+
+#: admin/views/analytics.php:30
+msgid "7 Tage"
+msgstr ""
+
+#: admin/views/analytics.php:40
+msgid "30 Tage"
+msgstr ""
+
+#: admin/views/analytics.php:50
+msgid "90 Tage"
+msgstr ""
+
+#: admin/views/analytics.php:60
+msgid "1 Jahr"
+msgstr ""
+
+#: admin/views/analytics.php:100
+msgid "Neue Einschreibungen"
+msgstr ""
+
+#: admin/views/analytics.php:110
+msgid "Abgeschlossene Kurse"
+msgstr ""
+
+#: admin/views/analytics.php:120
+msgid "Quiz-Versuche"
+msgstr ""
+
+#: admin/views/analytics.php:130
+msgid "Ø Quiz-Ergebnis"
+msgstr ""
+
+#: admin/views/analytics.php:200
+msgid "Top Kurse"
+msgstr ""
+
+#: admin/views/analytics.php:210
+msgid "Detaillierte Berichte"
+msgstr ""
+
+#: admin/views/analytics.php:220
+msgid "Kurs-Bericht"
+msgstr ""
+
+#: admin/views/analytics.php:230
+msgid "Schüler-Bericht"
+msgstr ""
+
+#: admin/views/analytics.php:240
+msgid "Quiz-Bericht"
+msgstr ""
+
+#: admin/views/analytics.php:250
+msgid "Umsatz-Bericht"
+msgstr ""
+
+#: admin/views/analytics.php:260
+msgid "Exportieren (CSV)"
+msgstr ""
+
+#: includes/core/class-tcp-progress.php:100
+msgid "Ungültige Anfrage."
+msgstr ""
+
+#: includes/core/class-tcp-progress.php:110
+msgid "Fehler beim Speichern des Fortschritts."
+msgstr ""
+
+#: includes/core/class-tcp-enrollment.php:100
+msgid "Willkommen im Kurs: %s"
+msgstr ""
+
+#: includes/core/class-tcp-enrollment.php:110
+msgid "Erfolgreich eingeschrieben!"
+msgstr ""
+
+#: includes/core/class-tcp-enrollment.php:120
+msgid "Dieser Kurs ist kostenpflichtig."
+msgstr ""
+
+#: includes/core/class-tcp-enrollment.php:130
+msgid "Fehler bei der Einschreibung."
+msgstr ""
+
+#: includes/core/class-tcp-enrollment.php:140
+msgid "Erfolgreich abgemeldet."
+msgstr ""
+
+#: public/class-tcp-public.php:100
+msgid "Laden..."
+msgstr ""
+
+#: public/class-tcp-public.php:110
+msgid "Ein Fehler ist aufgetreten."
+msgstr ""
+
+#: public/class-tcp-public.php:120
+msgid "Erfolgreich!"
+msgstr ""
+
+#: public/class-tcp-public.php:130
+msgid "Sind Sie sicher?"
+msgstr ""
+
+#: public/class-tcp-public.php:140
+msgid "Lektion abgeschlossen!"
+msgstr ""
+
+#: public/class-tcp-public.php:150
+msgid "Kurs abgeschlossen! Herzlichen Glückwunsch!"
+msgstr ""
+
+#: public/class-tcp-public.php:200
+msgid "Keine Kurse gefunden."
+msgstr ""
+
+#: public/class-tcp-public.php:210
+msgid "Bitte melden Sie sich an um Ihre Kurse zu sehen."
+msgstr ""
+
+#: public/class-tcp-public.php:220
+msgid "Sie sind noch in keinem Kurs eingeschrieben."
+msgstr ""
+
+#: public/class-tcp-public.php:230
+msgid "Kurse durchsuchen"
+msgstr ""
+
+#: public/class-tcp-public.php:240
+msgid "abgeschlossen"
+msgstr ""
+
+#: public/class-tcp-public.php:250
+msgid "Leaderboard"
+msgstr ""
+
+#: public/class-tcp-public.php:260
+msgid "Noch keine Punkte vergeben."
+msgstr ""
+
+#: public/class-tcp-public.php:270
+msgid "Bitte melden Sie sich an um Ihre Zertifikate zu sehen."
+msgstr ""
+
+#: public/class-tcp-public.php:280
+msgid "Sie haben noch keine Zertifikate erhalten."
+msgstr ""
+
+#: public/class-tcp-public.php:290
+msgid "Ansehen"
+msgstr ""
+
+#: public/class-tcp-public.php:300
+msgid "Sie sind bereits angemeldet."
+msgstr ""
+
+#: public/class-tcp-public.php:310
+msgid "Registrierungen sind derzeit geschlossen."
+msgstr ""
+
+#: public/class-tcp-public.php:320
+msgid "Benutzername"
+msgstr ""
+
+#: public/class-tcp-public.php:330
+msgid "E-Mail"
+msgstr ""
+
+#: public/class-tcp-public.php:340
+msgid "Registrieren"
+msgstr ""
+
+#: public/class-tcp-public.php:400
+msgid "Alle Kategorien"
+msgstr ""
+
+#: public/class-tcp-public.php:410
+msgid "Alle Level"
+msgstr ""
+
+#: public/class-tcp-public.php:420
+msgid "Kurs suchen..."
+msgstr ""
+
+#: public/class-tcp-public.php:500
+msgid "Kostenlos"
+msgstr ""
+
+#: public/class-tcp-public.php:510
+msgid "Mehr erfahren"
+msgstr ""
+
+#: public/class-tcp-public.php:520
+msgid "Abgeschlossen"
+msgstr ""
+
+#: public/class-tcp-public.php:530
+msgid "Weiterlernen"
+msgstr ""
+
+#: public/class-tcp-public.php:600
+msgid "Sie haben keinen Zugriff auf diese Lektion."
+msgstr ""
+
+#: public/class-tcp-public.php:610
+msgid "Material herunterladen"
+msgstr ""
+
+#: public/class-tcp-public.php:620
+msgid "Lektion abschließen"
+msgstr ""

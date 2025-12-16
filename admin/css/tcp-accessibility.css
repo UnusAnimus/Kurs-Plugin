@@ -1,0 +1,467 @@
+/**
+ * Theme Course Pro - Accessibility Styles
+ * 
+ * WCAG 2.1 Level AA Compliant
+ * Focus states, skip links, screen reader utilities
+ *
+ * @package ThemeCoursePro
+ * @since 1.2.0
+ */
+
+/* ========================================
+   Screen Reader Only (Visually Hidden)
+   ======================================== */
+
+/**
+ * Hide content visually but keep it accessible to screen readers
+ * Use: <span class="tcp-sr-only">Screen reader text</span>
+ */
+.tcp-sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/**
+ * Show on focus (for skip links)
+ */
+.tcp-sr-only-focusable:focus,
+.tcp-sr-only-focusable:active {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    padding: inherit !important;
+    margin: inherit !important;
+    overflow: visible !important;
+    clip: auto !important;
+    white-space: normal !important;
+}
+
+/* ========================================
+   Skip Links
+   ======================================== */
+
+.tcp-skip-link {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--tcp-brand-primary, #6366f1);
+    color: #ffffff;
+    padding: 12px 24px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 0 0 8px 8px;
+    z-index: 100000;
+    transition: top 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.tcp-skip-link:focus {
+    top: 0;
+    outline: none;
+}
+
+.tcp-skip-link:hover {
+    background: var(--tcp-brand-primary-dark, #4f46e5);
+    color: #ffffff;
+}
+
+/* ========================================
+   Focus States - Enhanced Visibility
+   ======================================== */
+
+/**
+ * Global focus outline for all interactive elements
+ * Using :focus-visible for better UX (keyboard focus only)
+ */
+.tcp-admin-wrap *:focus-visible {
+    outline: 2px solid var(--tcp-brand-primary, #6366f1);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Remove default outline when using focus-visible */
+.tcp-admin-wrap *:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Fallback for browsers not supporting :focus-visible */
+@supports not selector(:focus-visible) {
+    .tcp-admin-wrap a:focus,
+    .tcp-admin-wrap button:focus,
+    .tcp-admin-wrap input:focus,
+    .tcp-admin-wrap select:focus,
+    .tcp-admin-wrap textarea:focus,
+    .tcp-admin-wrap [tabindex]:focus {
+        outline: 2px solid var(--tcp-brand-primary, #6366f1);
+        outline-offset: 2px;
+    }
+}
+
+/* ========================================
+   Button Focus States
+   ======================================== */
+
+.tcp-admin-wrap .button:focus-visible,
+.tcp-admin-wrap .tcp-btn:focus-visible {
+    outline: 2px solid var(--tcp-brand-primary, #6366f1);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+}
+
+.tcp-admin-wrap .button-primary:focus-visible {
+    outline-color: #ffffff;
+    box-shadow: 0 0 0 2px var(--tcp-wp-blue, #2271b1), 
+                0 0 0 4px rgba(34, 113, 177, 0.3);
+}
+
+/* Icon-only buttons */
+.tcp-btn-icon:focus-visible,
+.tcp-badge-card__btn:focus-visible {
+    outline: 2px solid var(--tcp-brand-primary, #6366f1);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ========================================
+   Form Focus States
+   ======================================== */
+
+.tcp-admin-wrap input[type="text"]:focus-visible,
+.tcp-admin-wrap input[type="email"]:focus-visible,
+.tcp-admin-wrap input[type="url"]:focus-visible,
+.tcp-admin-wrap input[type="password"]:focus-visible,
+.tcp-admin-wrap input[type="number"]:focus-visible,
+.tcp-admin-wrap input[type="search"]:focus-visible,
+.tcp-admin-wrap textarea:focus-visible,
+.tcp-admin-wrap select:focus-visible {
+    border-color: var(--tcp-brand-primary, #6366f1);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    outline: none;
+}
+
+/* Checkbox & Radio focus */
+.tcp-admin-wrap input[type="checkbox"]:focus-visible,
+.tcp-admin-wrap input[type="radio"]:focus-visible {
+    outline: 2px solid var(--tcp-brand-primary, #6366f1);
+    outline-offset: 2px;
+}
+
+/* ========================================
+   Link Focus States
+   ======================================== */
+
+.tcp-admin-wrap a:focus-visible {
+    outline: 2px solid var(--tcp-brand-primary, #6366f1);
+    outline-offset: 2px;
+    border-radius: 2px;
+    text-decoration: underline;
+}
+
+/* Card links */
+.tcp-card a:focus-visible,
+.tcp-template-card a:focus-visible,
+.tcp-badge-card a:focus-visible {
+    outline-offset: 4px;
+}
+
+/* ========================================
+   Tab Focus States
+   ======================================== */
+
+.tcp-nav-tabs .nav-tab:focus-visible,
+.tcp-tabs__tab:focus-visible {
+    outline: 2px solid var(--tcp-brand-primary, #6366f1);
+    outline-offset: -2px;
+    z-index: 1;
+    position: relative;
+}
+
+.tcp-nav-tabs .nav-tab-active:focus-visible {
+    outline-color: var(--tcp-brand-primary, #6366f1);
+}
+
+/* ========================================
+   Table Focus States
+   ======================================== */
+
+.tcp-admin-wrap .wp-list-table a:focus-visible,
+.tcp-leaderboard-table a:focus-visible {
+    outline: 2px solid var(--tcp-brand-primary, #6366f1);
+    outline-offset: 2px;
+}
+
+.tcp-admin-wrap .wp-list-table tr:focus-within {
+    background-color: rgba(99, 102, 241, 0.05);
+}
+
+/* ========================================
+   Card Focus States
+   ======================================== */
+
+.tcp-card:focus-within {
+    box-shadow: var(--tcp-shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1));
+}
+
+.tcp-template-card:focus-within,
+.tcp-badge-card:focus-within {
+    border-color: var(--tcp-brand-primary, #6366f1);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* ========================================
+   Modal/Dialog Focus Trap Indicator
+   ======================================== */
+
+.tcp-modal:focus-visible {
+    outline: none;
+}
+
+.tcp-modal__content:focus-visible {
+    outline: 2px solid var(--tcp-brand-primary, #6366f1);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   High Contrast Mode Support
+   ======================================== */
+
+@media (prefers-contrast: high) {
+    .tcp-admin-wrap *:focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 3px;
+    }
+    
+    .tcp-skip-link:focus {
+        outline: 3px solid currentColor;
+    }
+    
+    .tcp-progress-bar,
+    .tcp-progress-fill {
+        border: 1px solid currentColor;
+    }
+    
+    .tcp-badge-card,
+    .tcp-template-card,
+    .tcp-card {
+        border-width: 2px;
+    }
+}
+
+/* ========================================
+   Reduced Motion Support
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .tcp-skip-link {
+        transition: none;
+    }
+    
+    *:focus-visible {
+        transition: none;
+    }
+}
+
+/* ========================================
+   Keyboard Navigation Indicator
+   ======================================== */
+
+/* Show when using keyboard navigation */
+.tcp-admin-wrap.tcp-keyboard-nav *:focus {
+    outline: 2px solid var(--tcp-brand-primary, #6366f1);
+    outline-offset: 2px;
+}
+
+/* ========================================
+   ARIA Live Regions
+   ======================================== */
+
+.tcp-live-region {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Status messages that appear visually */
+.tcp-status-message {
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.tcp-status-message--success {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+.tcp-status-message--error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.tcp-status-message--warning {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+.tcp-status-message--info {
+    background: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+}
+
+/* ========================================
+   Color Contrast Helpers
+   ======================================== */
+
+/* Ensure sufficient contrast for muted text */
+.tcp-text-muted {
+    color: #525252; /* 4.6:1 ratio on white */
+}
+
+.tcp-text-secondary {
+    color: #4b5563; /* 5.9:1 ratio on white */
+}
+
+/* ========================================
+   Interactive Element Indicators
+   ======================================== */
+
+/* Clickable cards indicator */
+.tcp-card--clickable {
+    cursor: pointer;
+}
+
+.tcp-card--clickable:hover {
+    transform: translateY(-2px);
+}
+
+.tcp-card--clickable:active {
+    transform: translateY(0);
+}
+
+/* Disabled state indicator */
+.tcp-disabled,
+[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ========================================
+   Progress Bar Accessibility
+   ======================================== */
+
+.tcp-progress-bar[role="progressbar"] {
+    position: relative;
+}
+
+.tcp-progress-bar[role="progressbar"]::after {
+    content: attr(aria-valuenow) '%';
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: inherit;
+}
+
+/* ========================================
+   Required Field Indicator
+   ======================================== */
+
+.tcp-required {
+    color: #dc2626;
+    margin-left: 2px;
+}
+
+.tcp-required::before {
+    content: '*';
+}
+
+label .tcp-required::after {
+    content: ' (erforderlich)';
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ========================================
+   Error State Accessibility
+   ======================================== */
+
+.tcp-input-error,
+[aria-invalid="true"] {
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important;
+}
+
+.tcp-error-message {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tcp-error-message::before {
+    content: '⚠';
+}
+
+/* ========================================
+   Loading State Accessibility
+   ======================================== */
+
+.tcp-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.tcp-loading::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Announce loading to screen readers */
+.tcp-loading[aria-busy="true"]::before {
+    content: 'Wird geladen...';
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

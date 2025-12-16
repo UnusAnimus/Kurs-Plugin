@@ -1,0 +1,1581 @@
+/**
+ * TCP Certificate Template Editor - Styles
+ * 
+ * @package ThemeCoursePro
+ * @since 1.1.0
+ */
+
+/* ========================================
+   Editor Wrapper - Full Screen Layout
+   ======================================== */
+.tcp-editor-wrap {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+}
+
+.tcp-certificate-editor {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 32px);
+    background: #1e1e1e;
+    margin-left: -20px;
+    margin-top: -10px;
+    overflow: hidden;
+}
+
+/* ========================================
+   Editor Header
+   ======================================== */
+.tcp-editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    height: 56px;
+    background: #2d2d2d;
+    border-bottom: 1px solid #404040;
+    flex-shrink: 0;
+}
+
+.tcp-editor-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.tcp-back-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #a0a0a0;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.tcp-back-link:hover {
+    color: #fff;
+    background: #404040;
+}
+
+.tcp-back-link .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+}
+
+.tcp-template-name-input {
+    background: #404040;
+    border: 1px solid #555;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 250px;
+}
+
+.tcp-template-name-input:focus {
+    outline: none;
+    border-color: #6366f1;
+}
+
+.tcp-editor-header-right {
+    display: flex;
+    gap: 8px;
+}
+
+.tcp-editor-header-right .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 14px;
+    height: 36px;
+}
+
+.tcp-editor-header-right .button .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+}
+
+/* ========================================
+   Main Editor Area - 3 Column Layout
+   ======================================== */
+.tcp-editor-main {
+    display: grid;
+    grid-template-columns: 260px 1fr 280px;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* ========================================
+   Left Sidebar - Elements Panel
+   ======================================== */
+.tcp-elements-panel {
+    background: #252526;
+    border-right: 1px solid #404040;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.tcp-panel-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid #404040;
+}
+
+.tcp-panel-header h3 {
+    margin: 0;
+    color: #e0e0e0;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tcp-panel-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+}
+
+/* Element Groups */
+.tcp-element-group {
+    margin-bottom: 20px;
+}
+
+.tcp-element-group h4 {
+    color: #888;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin: 0 0 8px 0;
+    padding: 0 4px;
+}
+
+.tcp-element-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tcp-element-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #333;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: #d0d0d0;
+    font-size: 13px;
+    cursor: grab;
+    transition: all 0.15s;
+}
+
+.tcp-element-item:hover {
+    background: #404040;
+    border-color: #6366f1;
+    color: #fff;
+}
+
+.tcp-element-item:active {
+    cursor: grabbing;
+}
+
+.tcp-element-item .dashicons {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: #6366f1;
+}
+
+/* Placeholder Groups */
+.tcp-placeholder-group {
+    margin-bottom: 12px;
+}
+
+.tcp-placeholder-group-label {
+    display: block;
+    color: #6366f1;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    padding-left: 4px;
+}
+
+.tcp-placeholder-item {
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+/* ========================================
+   Center - Canvas Area
+   ======================================== */
+.tcp-editor-center {
+    display: flex;
+    flex-direction: column;
+    background: #1a1a1a;
+    overflow: hidden;
+}
+
+/* Toolbar */
+.tcp-editor-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    background: #2d2d2d;
+    border-bottom: 1px solid #404040;
+    flex-shrink: 0;
+}
+
+.tcp-toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.tcp-toolbar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    border-radius: 4px;
+    color: #a0a0a0;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.tcp-toolbar-btn:hover {
+    background: #404040;
+    color: #fff;
+}
+
+.tcp-toolbar-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.tcp-toolbar-btn .dashicons {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+}
+
+.tcp-toolbar-separator {
+    width: 1px;
+    height: 24px;
+    background: #404040;
+    margin: 0 8px;
+}
+
+.tcp-toolbar-spacer {
+    flex: 1;
+}
+
+.tcp-zoom-display {
+    color: #888;
+    font-size: 12px;
+    min-width: 45px;
+    text-align: center;
+}
+
+.tcp-toolbar-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    border-radius: 4px;
+    color: #666;
+}
+
+.tcp-toolbar-checkbox:hover {
+    background: #404040;
+}
+
+.tcp-toolbar-checkbox input {
+    display: none;
+}
+
+.tcp-toolbar-checkbox:has(input:checked) {
+    color: #6366f1;
+}
+
+.tcp-toolbar-checkbox .dashicons {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+}
+
+/* Canvas Container */
+.tcp-canvas-container {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: 
+        linear-gradient(45deg, #222 25%, transparent 25%),
+        linear-gradient(-45deg, #222 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #222 75%),
+        linear-gradient(-45deg, transparent 75%, #222 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    background-color: #1a1a1a;
+}
+
+.tcp-canvas-wrapper {
+    position: relative;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+
+.tcp-editor-canvas {
+    position: relative;
+    width: 842px;
+    height: 595px;
+    background: #fff;
+    transform-origin: center center;
+}
+
+.tcp-editor-canvas.tcp-show-grid {
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
+    background-size: 10px 10px;
+    background-color: #fff;
+}
+
+/* Canvas Elements */
+.tcp-canvas-element {
+    position: absolute;
+    cursor: move;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+.tcp-canvas-element.tcp-element-selected {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}
+
+.tcp-canvas-element.tcp-dragging {
+    opacity: 0.8;
+    z-index: 1000 !important;
+}
+
+/* Resize Handles */
+.tcp-resize-handle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border: 2px solid #6366f1;
+    border-radius: 2px;
+    display: none;
+    z-index: 10;
+}
+
+.tcp-element-selected .tcp-resize-handle {
+    display: block;
+}
+
+.tcp-resize-nw { top: -5px; left: -5px; cursor: nw-resize; }
+.tcp-resize-n { top: -5px; left: 50%; margin-left: -5px; cursor: n-resize; }
+.tcp-resize-ne { top: -5px; right: -5px; cursor: ne-resize; }
+.tcp-resize-e { top: 50%; right: -5px; margin-top: -5px; cursor: e-resize; }
+.tcp-resize-se { bottom: -5px; right: -5px; cursor: se-resize; }
+.tcp-resize-s { bottom: -5px; left: 50%; margin-left: -5px; cursor: s-resize; }
+.tcp-resize-sw { bottom: -5px; left: -5px; cursor: sw-resize; }
+.tcp-resize-w { top: 50%; left: -5px; margin-top: -5px; cursor: w-resize; }
+
+/* Element Types */
+.tcp-element-text .tcp-element-content {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.tcp-placeholder-highlight {
+    background: rgba(99, 102, 241, 0.2);
+    padding: 0 2px;
+    border-radius: 2px;
+}
+
+.tcp-image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+}
+
+.tcp-shape-inner {
+    width: 100%;
+    height: 100%;
+}
+
+.tcp-signature-inner {
+    text-align: center;
+    padding-top: 20px;
+}
+
+.tcp-signature-line {
+    border-bottom: 1px solid #9ca3af;
+    margin-bottom: 8px;
+    height: 30px;
+}
+
+.tcp-signature-label {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.tcp-qrcode-inner {
+    width: 100%;
+    height: 100%;
+    background: #f9fafb;
+    border: 1px dashed #d1d5db;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: 11px;
+}
+
+/* ========================================
+   Right Sidebar
+   ======================================== */
+.tcp-right-sidebar {
+    background: #252526;
+    border-left: 1px solid #404040;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    width: 280px;
+    min-width: 280px;
+}
+
+.tcp-sidebar-tabs {
+    display: flex;
+    border-bottom: 1px solid #404040;
+    flex-shrink: 0;
+}
+
+.tcp-sidebar-tab {
+    flex: 1;
+    padding: 12px 8px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #888;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.tcp-sidebar-tab:hover {
+    color: #d0d0d0;
+}
+
+.tcp-sidebar-tab.active {
+    color: #fff;
+    border-bottom-color: #6366f1;
+}
+
+.tcp-sidebar-panel {
+    display: none;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.tcp-sidebar-panel.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.tcp-sidebar-panel .tcp-panel-content {
+    padding: 16px;
+}
+
+/* Properties Content Container */
+.tcp-properties-content {
+    padding: 16px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* No Selection State */
+.tcp-no-selection {
+    padding: 40px 20px;
+    text-align: center;
+    color: #666;
+}
+
+.tcp-no-selection .dashicons {
+    width: 32px;
+    height: 32px;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.tcp-no-selection p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Property Groups */
+.tcp-property-group {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #404040;
+}
+
+.tcp-property-group:last-child {
+    border-bottom: none;
+}
+
+.tcp-property-group h4 {
+    margin: 0 0 12px 0;
+    color: #888;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.tcp-property-field {
+    margin-bottom: 12px;
+}
+
+.tcp-property-field label {
+    display: block;
+    color: #a0a0a0;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.tcp-property-field input[type="text"],
+.tcp-property-field input[type="number"],
+.tcp-property-field select,
+.tcp-property-field textarea {
+    width: 100%;
+    padding: 8px 10px;
+    background: #333;
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: #e0e0e0;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.tcp-property-field input:focus,
+.tcp-property-field select:focus,
+.tcp-property-field textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+}
+
+.tcp-property-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.tcp-property-row .tcp-property-field {
+    margin-bottom: 0;
+}
+
+.tcp-property-row-2 > * {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Color Picker */
+.tcp-color-picker {
+    width: 100%;
+    height: 36px;
+    padding: 2px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Orientation Selector */
+.tcp-orientation-selector {
+    display: flex;
+    gap: 12px;
+}
+
+.tcp-orientation-option {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: #333;
+    border: 2px solid #444;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.tcp-orientation-option:hover {
+    border-color: #555;
+}
+
+.tcp-orientation-option:has(input:checked) {
+    border-color: #6366f1;
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.tcp-orientation-option input {
+    display: none;
+}
+
+.tcp-orientation-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #444;
+    border-radius: 4px;
+}
+
+.tcp-orientation-preview.tcp-landscape {
+    width: 50px;
+    height: 35px;
+}
+
+.tcp-orientation-preview.tcp-portrait {
+    width: 35px;
+    height: 50px;
+}
+
+.tcp-orientation-preview .dashicons {
+    color: #888;
+}
+
+.tcp-orientation-option span:last-child {
+    color: #a0a0a0;
+    font-size: 11px;
+}
+
+/* Presets Grid */
+.tcp-presets-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.tcp-preset-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+    background: #333;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: #a0a0a0;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.tcp-preset-btn:hover {
+    background: #404040;
+    border-color: #6366f1;
+    color: #fff;
+}
+
+.tcp-preset-btn .dashicons {
+    width: 24px;
+    height: 24px;
+    font-size: 24px;
+    color: #6366f1;
+}
+
+/* Layer Actions */
+.tcp-layer-actions-bar {
+    display: flex;
+    gap: 4px;
+    padding: 8px 12px;
+}
+
+.tcp-layer-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid #444;
+    background: #333;
+    border-radius: 4px;
+    color: #888;
+    cursor: pointer;
+}
+
+.tcp-layer-action-btn:hover {
+    background: #404040;
+    color: #fff;
+}
+
+/* Layers List */
+.tcp-layers-list {
+    flex: 1;
+    padding: 8px;
+}
+
+.tcp-layer-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: #333;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.tcp-layer-item:hover {
+    background: #404040;
+}
+
+.tcp-layer-item.active {
+    background: rgba(99, 102, 241, 0.2);
+    border: 1px solid #6366f1;
+}
+
+.tcp-layer-icon {
+    color: #6366f1;
+}
+
+.tcp-layer-icon .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+}
+
+.tcp-layer-name {
+    flex: 1;
+    color: #d0d0d0;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tcp-layer-actions {
+    display: flex;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.tcp-layer-item:hover .tcp-layer-actions {
+    opacity: 1;
+}
+
+.tcp-layer-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    color: #888;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.tcp-layer-btn:hover {
+    background: #555;
+    color: #fff;
+}
+
+/* ========================================
+   Notices
+   ======================================== */
+.tcp-editor-notices {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tcp-editor-notice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #333;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 13px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    animation: slideIn 0.3s ease;
+}
+
+.tcp-notice-success {
+    border-left: 3px solid #10b981;
+}
+
+.tcp-notice-error {
+    border-left: 3px solid #ef4444;
+}
+
+.tcp-notice-info {
+    border-left: 3px solid #6366f1;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   Modal
+   ======================================== */
+.tcp-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tcp-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+}
+
+.tcp-modal-content {
+    position: relative;
+    background: #2d2d2d;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.tcp-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #404040;
+}
+
+.tcp-modal-header h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 16px;
+}
+
+.tcp-modal-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: #888;
+    font-size: 24px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.tcp-modal-close:hover {
+    background: #404040;
+    color: #fff;
+}
+
+.tcp-modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.tcp-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 16px 20px;
+    border-top: 1px solid #404040;
+}
+
+/* Preview Modal */
+.tcp-preview-container {
+    display: flex;
+    justify-content: center;
+    background: 
+        linear-gradient(45deg, #f0f0f0 25%, transparent 25%),
+        linear-gradient(-45deg, #f0f0f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f0f0f0 75%),
+        linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    background-color: #e5e5e5;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.tcp-certificate-preview {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+/* ========================================
+   Templates Overview Page (certificates.php)
+   ======================================== */
+.tcp-templates-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.tcp-templates-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.tcp-templates-header .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tcp-templates-header .button .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+}
+
+.tcp-templates-empty {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f6f7f7;
+    border: 2px dashed #c3c4c7;
+    border-radius: 8px;
+}
+
+.tcp-templates-empty .tcp-empty-icon .dashicons {
+    width: 64px;
+    height: 64px;
+    font-size: 64px;
+    color: #c3c4c7;
+}
+
+.tcp-templates-empty h4 {
+    margin: 16px 0 8px;
+    font-size: 18px;
+    color: #1d2327;
+}
+
+.tcp-templates-empty p {
+    margin: 0 0 24px;
+    color: #50575e;
+}
+
+.tcp-templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.tcp-template-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+.tcp-template-card:hover {
+    border-color: #2271b1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.tcp-template-card.tcp-template-default {
+    border-color: #2271b1;
+}
+
+.tcp-template-preview {
+    position: relative;
+    height: 150px;
+    background: #f0f0f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tcp-template-preview-inner {
+    width: 80%;
+    height: 75%;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tcp-template-preview .tcp-template-icon {
+    color: #c3c4c7;
+    font-size: 32px;
+}
+
+.tcp-template-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #2271b1;
+    color: #fff;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-weight: 500;
+}
+
+.tcp-template-info {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0f0f1;
+}
+
+.tcp-template-info h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.tcp-template-meta {
+    margin: 0;
+    font-size: 12px;
+    color: #646970;
+}
+
+.tcp-template-actions {
+    padding: 10px 16px;
+    display: flex;
+    gap: 8px;
+}
+
+.tcp-template-actions .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tcp-template-actions .button .dashicons {
+    width: 14px;
+    height: 14px;
+    font-size: 14px;
+}
+
+/* ========================================
+   Scrollbar Styling
+   ======================================== */
+.tcp-panel-content::-webkit-scrollbar,
+.tcp-canvas-container::-webkit-scrollbar,
+.tcp-sidebar-panel::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.tcp-panel-content::-webkit-scrollbar-track,
+.tcp-canvas-container::-webkit-scrollbar-track,
+.tcp-sidebar-panel::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+.tcp-panel-content::-webkit-scrollbar-thumb,
+.tcp-canvas-container::-webkit-scrollbar-thumb,
+.tcp-sidebar-panel::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+.tcp-panel-content::-webkit-scrollbar-thumb:hover,
+.tcp-canvas-container::-webkit-scrollbar-thumb:hover,
+.tcp-sidebar-panel::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* ========================================
+   Style & Align Buttons
+   ======================================== */
+.tcp-style-btn,
+.tcp-align-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #444;
+    background: #333;
+    color: #d0d0d0;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+}
+
+.tcp-style-btn:hover,
+.tcp-align-btn:hover {
+    background: #404040;
+    border-color: #555;
+    color: #fff;
+}
+
+.tcp-style-btn.active,
+.tcp-align-btn.active {
+    background: #6366f1;
+    border-color: #6366f1;
+    color: #fff;
+}
+
+.tcp-property-row-3 {
+    display: flex;
+    gap: 6px;
+}
+
+.tcp-align-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.tcp-align-btn .dashicons {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+}
+
+/* ========================================
+   Property Actions
+   ======================================== */
+.tcp-property-actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.tcp-property-actions .button {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #333;
+    border: 1px solid #444;
+    color: #d0d0d0;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.tcp-property-actions .button:hover {
+    background: #404040;
+    border-color: #555;
+    color: #fff;
+}
+
+.tcp-property-actions .button .dashicons {
+    width: 14px;
+    height: 14px;
+    font-size: 14px;
+}
+
+/* ========================================
+   Insert Placeholder Button
+   ======================================== */
+.tcp-insert-placeholder-btn {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+}
+
+.tcp-insert-placeholder-btn .dashicons {
+    width: 14px;
+    height: 14px;
+    font-size: 14px;
+}
+
+/* ========================================
+   Image Source Field
+   ======================================== */
+.tcp-image-source {
+    display: flex;
+    gap: 6px;
+}
+
+.tcp-image-source input {
+    flex: 1;
+}
+
+.tcp-image-source .button {
+    padding: 6px 10px;
+    background: #333;
+    border: 1px solid #444;
+    color: #d0d0d0;
+}
+
+.tcp-image-source .button:hover {
+    background: #404040;
+}
+
+/* ========================================
+   Editor Notices
+   ======================================== */
+.tcp-editor-notices {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tcp-notice {
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: tcp-slideIn 0.3s ease;
+    min-width: 250px;
+}
+
+@keyframes tcp-slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.tcp-notice-success {
+    background: #10b981;
+    color: #fff;
+}
+
+.tcp-notice-error {
+    background: #ef4444;
+    color: #fff;
+}
+
+.tcp-notice-warning {
+    background: #f59e0b;
+    color: #1a1a1a;
+}
+
+.tcp-notice-info {
+    background: #3b82f6;
+    color: #fff;
+}
+
+/* ========================================
+   Modal Styles
+   ======================================== */
+.tcp-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tcp-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+}
+
+.tcp-modal-content {
+    position: relative;
+    background: #2d2d2d;
+    border-radius: 8px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.tcp-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #404040;
+}
+
+.tcp-modal-header h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.tcp-modal-close {
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    color: #888;
+    font-size: 24px;
+    cursor: pointer;
+    border-radius: 4px;
+    line-height: 1;
+}
+
+.tcp-modal-close:hover {
+    background: #404040;
+    color: #fff;
+}
+
+.tcp-modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Preview Modal */
+.tcp-preview-modal .tcp-modal-content {
+    width: 900px;
+}
+
+.tcp-preview-container {
+    background: repeating-conic-gradient(#404040 0% 25%, #333 0% 50%) 50% / 20px 20px;
+    padding: 30px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Placeholder Modal */
+.tcp-placeholder-modal .tcp-modal-content {
+    width: 500px;
+}
+
+.tcp-placeholder-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tcp-placeholder-modal-group h4 {
+    margin: 0 0 8px;
+    color: #888;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.tcp-placeholder-select-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+    padding: 10px 12px;
+    background: #333;
+    border: 1px solid #444;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-bottom: 6px;
+}
+
+.tcp-placeholder-select-btn:hover {
+    background: #404040;
+    border-color: #6366f1;
+}
+
+.tcp-placeholder-select-btn code {
+    color: #6366f1;
+    font-size: 12px;
+    background: transparent;
+}
+
+.tcp-placeholder-select-btn span {
+    color: #a0a0a0;
+    font-size: 12px;
+}
+
+/* ========================================
+   Background Gallery
+   ======================================== */
+.tcp-bg-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 8px 0;
+}
+
+.tcp-bg-gallery-item {
+    position: relative;
+    aspect-ratio: 1.414 / 1;
+    border: 2px solid #444;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #333;
+}
+
+.tcp-bg-gallery-item:hover {
+    border-color: #6366f1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.tcp-bg-gallery-item.active {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.4);
+}
+
+.tcp-bg-gallery-item.active::after {
+    content: '\f147';
+    font-family: dashicons;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 18px;
+    height: 18px;
+    background: #6366f1;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    z-index: 2;
+}
+
+.tcp-bg-gallery-preview {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.tcp-bg-gallery-name {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 4px 6px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+    color: #fff;
+    font-size: 10px;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* No Background Option */
+.tcp-bg-none-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(
+        45deg,
+        #333,
+        #333 5px,
+        #3a3a3a 5px,
+        #3a3a3a 10px
+    ) !important;
+}
+
+.tcp-bg-none-preview .dashicons {
+    font-size: 24px;
+    color: #666;
+    width: 24px;
+    height: 24px;
+}
+
+/* Background Upload Buttons */
+.tcp-bg-image-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tcp-bg-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.tcp-bg-buttons .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+.tcp-bg-buttons .button .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+/* ========================================
+   Responsive Adjustments
+   ======================================== */
+@media (max-width: 1200px) {
+    .tcp-editor-main {
+        grid-template-columns: 220px 1fr 260px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .tcp-editor-main {
+        grid-template-columns: 200px 1fr;
+    }
+    
+    .tcp-right-sidebar {
+        display: none;
+    }
+}
